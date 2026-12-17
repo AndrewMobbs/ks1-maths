@@ -15,15 +15,28 @@ const THINGS: { thing: string; longest: number }[] = [
   { thing: "ribbon", longest: 15 },
 ];
 
-const UNIT_QUESTIONS: { what: string; unit: string }[] = [
-  { what: "the length of a pencil", unit: "cm" },
-  { what: "the height of a door", unit: "m" },
-  { what: "the length of a football pitch", unit: "m" },
-  { what: "the mass of an apple", unit: "g" },
-  { what: "the mass of a big dog", unit: "kg" },
-  { what: "the water in a bath", unit: "litres" },
-  { what: "the medicine on a spoon", unit: "ml" },
-  { what: "how hot it is outside", unit: "°C" },
+/**
+ * "Which unit would you use…?" Each question names the quantity — how long, how tall, how heavy,
+ * how much, how hot — because a thing alone is ambiguous: the water in a bath has a depth (cm),
+ * an amount (litres) and a temperature (°C). Only one kind of unit then fits; the options may
+ * still offer the wrong size of that kind (ml for a bath), which is the point of the question.
+ */
+export type Quantity = "length" | "mass" | "capacity" | "temperature";
+export const QUANTITY_WORDS: Record<Quantity, string[]> = {
+  length: ["how long", "how tall"],
+  mass: ["how heavy"],
+  capacity: ["how much"],
+  temperature: ["how hot", "how cold"],
+};
+export const UNIT_QUESTIONS: { what: string; quantity: Quantity; unit: string }[] = [
+  { what: "how long a pencil is", quantity: "length", unit: "cm" },
+  { what: "how tall a door is", quantity: "length", unit: "m" },
+  { what: "how long a football pitch is", quantity: "length", unit: "m" },
+  { what: "how heavy an apple is", quantity: "mass", unit: "g" },
+  { what: "how heavy a big dog is", quantity: "mass", unit: "kg" },
+  { what: "how much water a bath holds", quantity: "capacity", unit: "litres" },
+  { what: "how much medicine fits on a spoon", quantity: "capacity", unit: "ml" },
+  { what: "how hot it is outside", quantity: "temperature", unit: "°C" },
 ];
 const UNITS = ["cm", "m", "g", "kg", "ml", "litres", "°C"];
 

@@ -4,6 +4,7 @@ import { EXAM_ROTATING, TOPICS, buildRound, sameness, topic } from "../../src/en
 import { rngFromSeed } from "../../src/engine/rng.ts";
 import { solve } from "../../src/engine/solve.ts";
 import { fewestCoins } from "../../src/engine/topics/measures.ts";
+import { QUANTITY_WORDS, UNIT_QUESTIONS } from "../../src/engine/topics/measures-curriculum.ts";
 import { EXAM_LENGTH, LEVELS, TOPIC_ROUND_LENGTH, type Question } from "../../src/engine/types.ts";
 
 const SEEDS = 400;
@@ -310,5 +311,24 @@ describe("measuring", () => {
         expect(from).toBeGreaterThanOrEqual(0);
         expect(to).toBeLessThanOrEqual(length);
       }
+  });
+});
+
+describe("choosing a unit", () => {
+  it("every question names the quantity, so only one kind of unit can be right", () => {
+    for (const q of UNIT_QUESTIONS) {
+      expect(QUANTITY_WORDS[q.quantity].some((w) => q.what.startsWith(w)), q.what).toBe(true);
+    }
+  });
+
+  it("the bath asks how much water it holds, not about the water in it", () => {
+    const seen = new Set<string>();
+    for (const level of LEVELS)
+      for (let seed = 0; seed < 400; seed++) {
+        const q = topic("measures").make(level, rngFromSeed(seed));
+        if (q.kind === "choice" && q.prompt.startsWith("Which unit")) seen.add(q.prompt);
+      }
+    expect(seen).toContain("Which unit would you use to measure how much water a bath holds?");
+    expect([...seen].some((p) => p.includes("the water in a bath"))).toBe(false);
   });
 });
