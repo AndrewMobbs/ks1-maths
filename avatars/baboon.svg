@@ -1,0 +1,318 @@
+<?xml version="1.0" ?>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="baboon-title baboon-description" stroke-linejoin="round" stroke-linecap="round" data-feedback-avatar="baboon">
+  <!-- Game integration: embed this file in a same-origin HTML object or iframe.
+       After load, call element.contentWindow.avatar.correct() or .incorrect().
+       Idle begins on load and continues automatically after each reaction. -->
+  <!-- Edit the data-pleased and data-disappointed targets to tune each facial expression. -->
+  <title id="baboon-title">Baboon saying hello</title>
+  <desc id="baboon-description">A silver-maned baboon with a long rosy muzzle raises one hand in greeting against a peach-coloured sky.</desc>
+  <!-- Palette and circular crop. All artwork uses the same 256-unit coordinate system. -->
+  <defs>
+    <clipPath id="baboon-crop">
+      <circle cx="128" cy="128" r="123"/>
+    </clipPath>
+    <linearGradient id="baboon-sky" x1="0%" x2="35%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffa982"/>
+      <stop offset="100%" stop-color="#ffdaaf"/>
+    </linearGradient>
+    <linearGradient id="baboon-mane" x1="0%" x2="35%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#eee6dc"/>
+      <stop offset="50%" stop-color="#dcd4d3"/>
+      <stop offset="100%" stop-color="#b6a9b9"/>
+    </linearGradient>
+    <linearGradient id="baboon-face" x1="0%" x2="35%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#cb8b83"/>
+      <stop offset="100%" stop-color="#e0a498"/>
+    </linearGradient>
+    <linearGradient id="baboon-snout" x1="0%" x2="35%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#efa399"/>
+      <stop offset="100%" stop-color="#d87f80"/>
+    </linearGradient>
+    <clipPath id="baboon-grin-clip">
+      <path d="M117 182 Q137 193 157 176 Q137 193 117 182Z" data-pleased="M113 177 Q133 185 160 171 Q142 210 113 177Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#baboon-crop)">
+    <g id="baboon-background">
+      <circle cx="128" cy="128" r="124" fill="url(#baboon-sky)"/>
+      <ellipse cx="187" cy="62" rx="19" ry="19" fill="#ffe6b0"/>
+      <path d="M0 172 Q26 163 52 135 Q75 140 91 160 L141 168 Q169 150 185 129 L207 122 Q236 136 258 134 V256 H0Z" fill="#f7b18c"/>
+      <path d="M0 205 Q59 161 120 189 Q184 204 256 158 V256 H0Z" fill="#df967f"/>
+      <g transform="translate(54 66) scale(0.76)">
+        <path d="M0 -6 Q1 -1 5 0 Q1 1 0 6 Q-1 1 -5 0 Q-1 -1 0 -6Z" fill="#fff0bd"/>
+      </g>
+      <g transform="translate(223 97) scale(0.62)">
+        <path d="M0 -6 Q1 -1 5 0 Q1 1 0 6 Q-1 1 -5 0 Q-1 -1 0 -6Z" fill="#fff0bd"/>
+      </g>
+      <path d="M219 197 Q228 185 235 185 M224 190 Q222 184 224 179" fill="none" stroke="#c98272" stroke-width="2.6"/>
+    </g>
+    <!-- The character can move as a unit. Facial parts have their own IDs for expression changes. -->
+    <g id="baboon-character">
+      <g id="baboon-body">
+        <path d="M62 263 Q58 225 81 205 Q95 191 117 190 L159 190 Q184 193 198 217 Q209 231 211 263Z" fill="#a99dac" stroke="#483a4c" stroke-width="3.1"/>
+        <path d="M87 258 Q85 226 117 211 Q147 201 172 214 Q192 226 194 258Z" fill="#c4b9c3"/>
+        <path d="M167 235 Q174 237 177 243 M163 242 L170 248" fill="none" stroke="#a99daa" stroke-width="2.4"/>
+      </g>
+      <g id="baboon-head" style="transform-origin:132px 208px" data-head="">
+        <path d="M73 88 Q74 66 92 55 Q103 44 118 44 L115 37 Q127 37 139 43 Q146 38 149 29 Q160 35 157 47 Q173 43 181 48 L176 55 Q194 62 201 80 Q213 96 210 114 Q218 130 213 148 L218 157 L212 157 Q217 177 204 191 L198 187 Q198 205 181 216 L180 207 Q169 222 149 227 L148 221 Q129 233 108 227 L113 222 Q92 223 80 211 L80 217 Q63 207 61 190 L55 194 Q46 179 50 165 L43 167 Q41 148 49 133 Q45 112 60 98Z" fill="url(#baboon-mane)" stroke="#483a4c" stroke-width="3.3"/>
+        <path d="M55 164 Q58 180 70 186 L70 179 Q83 200 101 204 L98 197 Q123 214 148 207 Q179 197 195 178 L192 189 Q202 186 211 173 Q209 183 204 189 L199 184 Q197 204 183 212 L183 202 Q169 219 151 224 L150 217 Q135 229 114 226 L119 219 Q97 223 82 208 L81 213 Q65 206 63 185 L56 190 Q51 182 55 164Z" fill="#afa2b2"/>
+        <path d="M76 89 Q77 77 88 69 M83 88 Q87 77 97 73 M100 63 Q108 56 120 55 M167 63 Q177 66 182 72" fill="none" stroke="#fff2de" stroke-width="3.1"/>
+        <g id="baboon-ear-left">
+          <g transform="translate(69 104) rotate(-7)">
+            <path d="M0 -12 C-7 -23 -22 -20 -25 -6 C-29 9 -16 22 -3 18 Q4 13 4 3Z" fill="#cf958c" stroke="#483a4c" stroke-width="3"/>
+            <path d="M-18 0 Q-18 -10 -10 -8 Q-4 -5 -6 3 Q-11 -1 -13 7" fill="none" stroke="#986668" stroke-width="2.8"/>
+          </g>
+        </g>
+        <g id="baboon-ear-right">
+          <g transform="translate(188 102) scale(-1 1)">
+            <path d="M0 -12 C-7 -23 -22 -20 -25 -6 C-29 9 -16 22 -3 18 Q4 13 4 3Z" fill="#cf958c" stroke="#483a4c" stroke-width="3"/>
+            <path d="M-18 0 Q-18 -10 -10 -8 Q-4 -5 -6 3 Q-11 -1 -13 7" fill="none" stroke="#986668" stroke-width="2.8"/>
+          </g>
+        </g>
+        <path d="M79 127 Q68 116 75 101 Q83 84 103 84 Q118 82 132 93 Q147 80 164 85 Q186 90 187 110 Q190 125 177 137 L170 161 Q158 182 134 191 Q108 186 90 162Z" fill="url(#baboon-face)" stroke="#483a4c" stroke-width="2.8"/>
+        <path d="M77 119 Q78 105 93 103 Q109 99 120 113 Q126 123 118 134 Q103 149 88 137 Q80 132 77 119Z" fill="#f3c8ad"/>
+        <path d="M146 112 Q157 99 172 102 Q187 106 184 121 Q181 137 165 137 Q151 138 144 127Z" fill="#f3c8ad"/>
+        <path d="M85 101 Q94 92 103 96 M153 94 Q163 88 173 95" fill="none" stroke="#835f62" stroke-width="3.3" data-disappointed="M85 105 Q94 97 106 92 M151 91 Q162 94 173 100" data-pleased="M84 97 Q94 87 105 92 M151 90 Q164 83 175 92"/>
+        <g id="baboon-eye-left" style="transform-box:fill-box;transform-origin:center" data-eye="">
+          <ellipse cx="101" cy="117" rx="6.4" ry="8.6" fill="#392d36"/>
+          <ellipse cx="99.4" cy="113.732" rx="2.048" ry="2.048" fill="#fff7df"/>
+          <ellipse cx="102.792" cy="120.612" rx="0.8960000000000001" ry="0.8960000000000001" fill="#dda589"/>
+        </g>
+        <g id="baboon-eye-right" style="transform-box:fill-box;transform-origin:center" data-eye="">
+          <ellipse cx="161" cy="115" rx="6.4" ry="8.6" fill="#392d36"/>
+          <ellipse cx="159.4" cy="111.732" rx="2.048" ry="2.048" fill="#fff7df"/>
+          <ellipse cx="162.792" cy="118.612" rx="0.8960000000000001" ry="0.8960000000000001" fill="#dda589"/>
+        </g>
+        <ellipse cx="87" cy="134" rx="6" ry="3" fill="#dd9692"/>
+        <ellipse cx="174" cy="131" rx="5.5" ry="3" fill="#dd9692"/>
+        <g id="baboon-warm-cheeks" data-blush="" opacity="0">
+          <ellipse cx="86" cy="132" rx="7" ry="4" fill="#e58a76"/>
+          <ellipse cx="175" cy="130" rx="7" ry="4" fill="#e58a76"/>
+        </g>
+        <g id="baboon-muzzle" data-muzzle="">
+          <path d="M119 118 Q123 106 133 106 Q143 106 146 118 C149 134 159 141 168 149 Q181 160 173 177 Q164 195 147 201 Q127 206 109 194 Q96 184 96 171 Q96 157 106 145 Q115 134 119 118Z" fill="url(#baboon-snout)" stroke="#483a4c" stroke-width="2.9"/>
+          <path d="M120 126 Q125 110 131 113 Q135 115 131 125 L122 146 Q119 151 115 148 Q112 146 116 137Z" fill="#f7b9a6"/>
+          <path d="M101 171 Q109 160 123 164 Q133 170 141 164 Q157 154 170 162 Q180 174 166 188 Q149 206 126 198 Q107 194 101 181Z" fill="#eda89b"/>
+          <g id="baboon-nose">
+            <path d="M109 152 Q119 146 132 150 Q145 144 155 147 Q164 150 159 158 Q153 166 137 170 Q123 173 112 166 Q102 160 109 152Z" fill="#a7616a" stroke="#483a4c" stroke-width="2.6"/>
+            <path d="M112 158 Q116 152 124 158 Q123 162 118 162Z M142 155 Q149 149 155 154 Q155 159 146 160Z" fill="#563e4c"/>
+          </g>
+          <g id="baboon-mouth">
+            <g id="baboon-open-smile" clip-path="url(#baboon-grin-clip)">
+              <rect x="100" y="166" width="70" height="46" fill="#68404a"/>
+              <path d="M121 199 Q131 180 148 188 L151 204 H119Z" fill="#ec978b"/>
+            </g>
+            <path d="M117 182 Q137 193 157 176" fill="none" stroke="#483a4c" stroke-width="3.1" data-disappointed="M119 186 Q135 176 154 184" data-pleased="M113 177 Q133 185 160 171"/>
+          </g>
+        </g>
+        <path d="M60 146 Q61 157 69 163 M68 146 Q70 154 76 158 M190 147 Q187 158 180 163" fill="none" stroke="#a698a7" stroke-width="2.5"/>
+      </g>
+      <!-- Turn the waving hand around the wrist. Eye groups can squash independently for blinks. -->
+      <g id="baboon-waving-hand" style="transform-origin:56px 226px" data-hand="">
+        <path d="M51 256 Q35 242 35 225 L35 212 Q39 204 52 203 Q66 205 71 214 L79 245Z" fill="#aa9cac" stroke="#483a4c" stroke-width="3.1"/>
+        <path d="M42 218 Q33 215 30 207 L24 194 Q22 188 26 186 Q30 184 33 190 L38 198 L32 178 Q31 173 35 172 Q39 171 41 177 L46 192 L44 173 Q44 168 48 168 Q53 168 54 175 L57 192 L58 180 Q59 174 63 175 Q67 176 66 182 L65 197 Q71 188 76 192 Q79 195 75 201 L68 214 Q63 223 53 224Z" fill="#e6aa9b" stroke="#483a4c" stroke-width="2.8"/>
+        <path d="M48 203 Q55 197 62 201 Q55 204 56 211" fill="none" stroke="#b87676" stroke-width="2.3"/>
+        <path d="M38 225 Q44 230 50 229" fill="none" stroke="#d8ced0" stroke-width="2.4"/>
+      </g>
+    </g>
+  </g>
+  <script><![CDATA[
+(() => {
+  "use strict";
+
+  const svg = document.documentElement;
+  let resetReaction = null;
+  const numbers = /-?(?:\d*\.\d+|\d+)/g;
+  const clamp = value => Math.max(0, Math.min(1, value));
+  function ease(value) {
+    const t = clamp(value);
+    return t * t * (3 - 2 * t);
+  }
+
+  // Breathing and blink timings in milliseconds. Distances use the 256-unit viewBox.
+  const rhythm = { cycle: 3400, rise: 1.1, width: 1.006, height: 1.010, firstBlink: 3050, blink: 155 };
+
+  // Idle owns the torso and the independent CSS scale of each eye.
+  // The answer animations can change expressions without restarting an inhale or blink.
+  function startIdle() {
+    const character = svg.querySelector('[id$="-character"]');
+    const eyes = [...svg.querySelectorAll("[data-eye]")];
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let breath;
+    let blinks = [];
+    let timer;
+
+    function clearMotion() {
+      clearTimeout(timer);
+      breath?.cancel();
+      breath = null;
+      blinks.forEach(animation => animation.cancel());
+      blinks = [];
+    }
+
+    function blink() {
+      // Finish an existing blink naturally if an answer arrives mid-blink.
+      // The independent scale property composes with the eye's reaction transform.
+      if (!resetReaction && !document.hidden) {
+        blinks = eyes.map(eye => eye.animate([
+          { scale: "1 1", offset: 0, easing: "ease-in-out" },
+          { scale: "1 .09", offset: 0.39 },
+          { scale: "1 .09", offset: 0.50, easing: "ease-in-out" },
+          { scale: "1 1", offset: 1 }
+        ], { duration: rhythm.blink }));
+      }
+      timer = setTimeout(blink, 3400 + Math.random() * 3300);
+    }
+
+    function refresh() {
+      clearMotion();
+      if (motion.matches) return;
+      // Anchor the inhale low on the torso. The face, hand, scarf and fruit
+      // follow the chest; the landscape and the water stay still.
+      const origin = "128px 235px";
+      const rest = "translateY(0px) scale(1, 1)";
+      const inhale = `translateY(${-rhythm.rise}px) scale(${rhythm.width}, ${rhythm.height})`;
+      breath = character.animate([
+        { transform: rest, transformOrigin: origin, offset: 0, easing: "ease-in-out" },
+        { transform: inhale, transformOrigin: origin, offset: 0.43, easing: "ease-in-out" },
+        { transform: rest, transformOrigin: origin, offset: 1 }
+      ], { duration: rhythm.cycle, iterations: Infinity });
+      timer = setTimeout(blink, rhythm.firstBlink + Math.random() * 650);
+    }
+
+    motion.addEventListener("change", refresh);
+    refresh();
+  }
+
+  // Artists can edit the control points in data-pleased and data-disappointed.
+  // Their command sequences must match the path's resting d attribute.
+  function morph(path, targetAttribute) {
+    const resting = path.getAttribute("d");
+    const from = resting.match(numbers).map(Number);
+    const to = path.getAttribute(targetAttribute).match(numbers).map(Number);
+    return {
+      draw(amount) {
+        let index = 0;
+        path.setAttribute("d", resting.replace(numbers, () => {
+          const i = index++;
+          return (from[i] + (to[i] - from[i]) * amount).toFixed(2);
+        }));
+      },
+      reset() { path.setAttribute("d", resting); }
+    };
+  }
+
+  function react(correct) {
+    // A new answer supersedes the previous one on this animal only.
+    resetReaction?.();
+
+    const head = svg.querySelector("[data-head]");
+    const muzzle = svg.querySelector("[data-muzzle]");
+    const eyes = [...svg.querySelectorAll("[data-eye]")];
+    const brows = svg.querySelector("[data-reveal-brows]");
+    const fruit = svg.querySelector("[data-fruit]");
+    const hand = svg.querySelector("[data-hand]");
+    const happyEyes = svg.querySelector("[data-happy-eyes]");
+    const cheeks = svg.querySelector("[data-blush]");
+    const target = correct ? "data-pleased" : "data-disappointed";
+    const paths = [...svg.querySelectorAll(`[${target}]`)].map(path => morph(path, target));
+    const styled = [head, muzzle, ...eyes, brows, fruit, hand, happyEyes, cheeks].filter(Boolean);
+    const originals = styled.map(node => node.getAttribute("style"));
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    let timer = 0;
+    let stopped = false;
+
+    function reset() {
+      if (stopped) return;
+      stopped = true;
+      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+      motion.removeEventListener("change", onPreferenceChange);
+      paths.forEach(path => path.reset());
+      styled.forEach((node, i) => {
+        if (originals[i] === null) node.removeAttribute("style");
+        else node.setAttribute("style", originals[i]);
+      });
+      resetReaction = null;
+    }
+
+    function pleased(amount, lift, wave) {
+      paths.forEach(path => path.draw(amount));
+      cheeks.style.opacity = 0.75 * amount;
+      head.style.transform = `translateY(${-3.6 * lift}px) rotate(${-1.6 * lift}deg)`;
+      for (const eye of eyes) {
+        if (happyEyes) {
+          // The closed crescent stays centred while the open eye narrows into it.
+          eye.style.opacity = 1 - amount;
+          eye.style.transform = `scaleY(${1 - 0.85 * amount})`;
+        } else {
+          eye.style.transform = `translateY(${-1.3 * amount}px) scale(${1 + 0.09 * amount})`;
+        }
+      }
+      if (happyEyes) happyEyes.style.opacity = amount;
+      if (hand) hand.style.transform = `rotate(${-8 * wave}deg)`;
+      if (fruit) fruit.style.transform = `rotate(${2.8 * lift}deg)`;
+    }
+
+    function disappointed(amount, turn) {
+      paths.forEach(path => path.draw(amount));
+      if (brows) brows.style.opacity = amount;
+      head.style.transform = `translate(${turn * 2.5}px, ${amount * 1.3}px) rotate(${turn * 2.1}deg) scaleX(${1 - Math.abs(turn) * 0.018})`;
+      muzzle.style.transform = `translateX(${turn * 3.2}px)`;
+      for (const eye of eyes) {
+        eye.style.transform = `translate(${turn * 1.5}px, ${amount * 1.8}px) scaleY(${1 - amount * 0.23})`;
+      }
+      if (fruit) fruit.style.transform = `rotate(${-turn * 2.4}deg)`;
+    }
+
+    // Keep the facial information available as a single still pose.
+    function stillCue() {
+      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+      if (correct) pleased(1, 0, 0);
+      else disappointed(1, 0);
+      timer = setTimeout(reset, 950);
+    }
+    function onPreferenceChange() {
+      if (motion.matches) stillCue();
+    }
+
+    const start = performance.now();
+    function tick(now) {
+      const elapsed = now - start;
+      if (elapsed >= 1550 || !svg.isConnected) {
+        reset();
+        return;
+      }
+      const amount = ease(elapsed / 230) * (1 - ease((elapsed - 1130) / 420));
+      if (correct) {
+        const phase = clamp((elapsed - 100) / 1020);
+        const lift = Math.sin(Math.PI * phase) ** 2;
+        const wave = Math.sin(phase * Math.PI * 3) * lift;
+        pleased(amount, lift, wave);
+      } else {
+        const phase = clamp((elapsed - 150) / 1030);
+        const turn = Math.sin(phase * Math.PI * 3) * Math.sin(phase * Math.PI) * (1.35 - 0.65 * phase);
+        disappointed(amount, turn);
+      }
+      frame = requestAnimationFrame(tick);
+    }
+
+    resetReaction = reset;
+    motion.addEventListener("change", onPreferenceChange);
+    if (motion.matches) stillCue();
+    else frame = requestAnimationFrame(tick);
+  }
+
+  // Public game API, available when the embedding object's load event fires.
+  // Both calls play once, then the avatar continues idling automatically.
+  window.avatar = Object.freeze({
+    correct() { react(true); },
+    incorrect() { react(false); }
+  });
+
+  startIdle();
+})();
+]]></script>
+</svg>

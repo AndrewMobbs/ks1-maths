@@ -1,0 +1,103 @@
+import { arithmetic } from "./topics/arithmetic.ts";
+import { graphs } from "./topics/graphs.ts";
+import { clocks, moneyQuestion, shapes } from "./topics/measures.ts";
+import { numberBonds, numberWords, oddEven, ordering, sequences } from "./topics/numbers.ts";
+import { wordProblems } from "./topics/word-problems.ts";
+import { fractions } from "./topics/fractions.ts";
+import { placeValue } from "./topics/place-value.ts";
+import { timesTables } from "./topics/times-tables.ts";
+import { tallies } from "./topics/tallies.ts";
+import { measuring } from "./topics/measures-curriculum.ts";
+import { shapeProperties } from "./topics/shape-properties.ts";
+import { position } from "./topics/position.ts";
+import { shuffled } from "./util.ts";
+import { answerText } from "./grade.ts";
+import { EXAM_LENGTH, TOPIC_ROUND_LENGTH, type Level, type Mode, type Question, type Rng, type TopicId } from "./types.ts";
+
+export interface Topic {
+  id: TopicId;
+  name: string;
+  /** One line for the grown-up choosing, e.g. "16 + 7, 72 − 37". */
+  blurb: string;
+  make: (level: Level, rng: Rng) => Question;
+}
+
+/**
+ * In the order a practice paper asks them: number first, then calculation, fractions, money,
+ * shape and measures, time, and data.
+ */
+export const TOPICS: readonly Topic[] = [
+  { id: "ordering", name: "Ordering numbers", blurb: "smallest to largest", make: ordering },
+  { id: "place-value", name: "Place value", blurb: "tens and ones, < > =", make: placeValue },
+  { id: "sequences", name: "Number sequences", blurb: "missing and next numbers", make: sequences },
+  { id: "arithmetic", name: "Adding and taking away", blurb: "48 + 65, 14 − ? = 6", make: arithmetic },
+  { id: "word-problems", name: "Word problems", blurb: "stories with sums", make: wordProblems },
+  { id: "times-tables", name: "Times tables", blurb: "2, 5 and 10 × and ÷", make: timesTables },
+  { id: "number-words", name: "Numbers in words", blurb: "seven hundred and six", make: numberWords },
+  { id: "odd-even", name: "Odd and even", blurb: "circle the even numbers", make: oddEven },
+  { id: "number-bonds", name: "Number bonds", blurb: "which two make 1000?", make: numberBonds },
+  { id: "fractions", name: "Fractions", blurb: "halves, quarters, thirds", make: fractions },
+  { id: "money", name: "Money", blurb: "pay with coins", make: moneyQuestion },
+  { id: "shapes", name: "Counting cubes", blurb: "cuboids", make: shapes },
+  { id: "shape-properties", name: "2D and 3D shapes", blurb: "names, sides, faces", make: shapeProperties },
+  { id: "measures", name: "Measuring", blurb: "rulers, jugs, scales", make: measuring },
+  { id: "clocks", name: "Clocks", blurb: "read and draw the time", make: clocks },
+  { id: "position", name: "Position and direction", blurb: "turns, left and right", make: position },
+  { id: "graphs", name: "Block graphs", blurb: "read and draw", make: graphs },
+  { id: "tallies", name: "Tally charts", blurb: "read and make tallies", make: tallies },
+];
+
+export const topic = (id: TopicId): Topic => TOPICS.find((t) => t.id === id)!;
+
+/**
+ * The practice paper: one question of each of the fourteen core topics, two of the four shape,
+ * measures, position and tally topics chosen at random, and four more sums, so that the paper
+ * is mostly number and calculation, as KS1 papers are. 14 + 2 + 4 = 20.
+ */
+export const EXAM_ROTATING: TopicId[] = ["shape-properties", "measures", "position", "tallies"];
+const EXAM_EXTRAS: TopicId[] = ["arithmetic", "arithmetic", "word-problems", "sequences"];
+const EXAM_ROTATING_COUNT = 2;
+
+/**
+ * What makes two questions the same to a child: the same words, the same sum, the same answer.
+ * Not the order the options are shuffled into, nor where the shaded parts fall — a round that
+ * asks "which fraction is the same as ½?" twice has asked it twice, whatever order the four
+ * options came in.
+ */
+export function sameness(q: Question): string {
+  const sum = q.kind === "number" || q.kind === "choice" ? `${q.before ?? ""}|${q.after ?? ""}` : "";
+  // The picture is part of the question (a 2×2×2 cuboid is not a 4×2×1 one), except where the
+  // shaded parts happen to fall: ¾ of a circle is ¾ of a circle.
+  const f = q.figure;
+  const picture = !f ? "" : f.kind === "parts" ? `${f.shape}/${f.parts}/${f.shaded.length}` : JSON.stringify(f);
+  const shape = q.kind === "shade" ? `${q.shape}/${q.parts}` : "";
+  return `${q.topic}|${q.prompt}|${sum}|${answerText(q)}|${picture}|${shape}`;
+}
+
+function fresh(make: () => Question, seen: Set<string>): Question {
+  let q = make();
+  for (let i = 0; i < 200 && seen.has(sameness(q)); i++) q = make();
+  seen.add(sameness(q));
+  return q;
+}
+
+/**
+ * A round: a set of questions of one topic (8, 10 or 12 by level), or the twenty-question practice paper. The paper
+ * runs topic by topic, in the order of TOPICS, as a printed paper would.
+ */
+export function buildRound(mode: Mode, level: Level, rng: Rng): Question[] {
+  const seen = new Set<string>();
+  if (mode.kind === "topic") {
+    const t = topic(mode.topic);
+    return Array.from({ length: TOPIC_ROUND_LENGTH[level] }, () => fresh(() => t.make(level, rng), seen));
+  }
+  const core = TOPICS.map((t) => t.id).filter((id) => !EXAM_ROTATING.includes(id));
+  const rotating = shuffled(rng, EXAM_ROTATING).slice(0, EXAM_ROTATING_COUNT);
+  const ids = [...core, ...rotating, ...EXAM_EXTRAS];
+  if (ids.length !== EXAM_LENGTH) throw new Error("the exam recipe does not add up to the exam length");
+  const order = (id: TopicId): number => TOPICS.findIndex((t) => t.id === id);
+  // Shuffle first so equal topics land in a random order, then sort by paper position.
+  return shuffled(rng, ids)
+    .sort((a, b) => order(a) - order(b))
+    .map((id) => fresh(() => topic(id).make(level, rng), seen));
+}

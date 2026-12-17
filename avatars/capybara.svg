@@ -1,0 +1,316 @@
+<?xml version="1.0" ?>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="capybara-title capybara-description" stroke-linejoin="round" stroke-linecap="round" data-feedback-avatar="capybara">
+  <!-- Game integration: embed this file in a same-origin HTML object or iframe.
+       After load, call element.contentWindow.avatar.correct() or .incorrect().
+       Idle begins on load and continues automatically after each reaction. -->
+  <!-- Edit the data-pleased and data-disappointed targets to tune each facial expression. -->
+  <title id="capybara-title">Capybara at the pond</title>
+  <desc id="capybara-description">A golden capybara soaks in a green pond, balancing a little orange with a leaf on its head.</desc>
+  <!-- Palette and circular crop. All artwork uses the same 256-unit coordinate system. -->
+  <defs>
+    <clipPath id="capybara-crop">
+      <circle cx="128" cy="128" r="123"/>
+    </clipPath>
+    <linearGradient id="capybara-sky" x1="0%" x2="35%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#96d7c6"/>
+      <stop offset="100%" stop-color="#e0f0c9"/>
+    </linearGradient>
+    <linearGradient id="capybara-coat" x1="0%" x2="35%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#e3aa64"/>
+      <stop offset="52%" stop-color="#cf9257"/>
+      <stop offset="100%" stop-color="#ac704b"/>
+    </linearGradient>
+    <linearGradient id="capybara-cheek" x1="0%" x2="35%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#eabe81"/>
+      <stop offset="100%" stop-color="#e0a569"/>
+    </linearGradient>
+    <linearGradient id="capybara-orange" x1="0%" x2="35%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffbc4f"/>
+      <stop offset="100%" stop-color="#f38641"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#capybara-crop)">
+    <g id="capybara-background">
+      <circle cx="128" cy="128" r="124" fill="url(#capybara-sky)"/>
+      <ellipse cx="192" cy="62" rx="18" ry="18" fill="#d8edc4"/>
+      <path d="M0 166 Q26 138 60 149 Q93 159 120 144 Q177 119 207 136 Q244 149 256 134 V256 H0Z" fill="#acd5ae"/>
+      <path d="M0 172 Q79 158 140 169 T256 161 V256 H0Z" fill="#7fc4b2"/>
+      <path d="M11 185 Q29 181 42 182 M201 177 Q218 173 231 174" fill="none" stroke="#c1e7c9" stroke-width="2.8"/>
+      <g transform="translate(56 67) scale(0.78)">
+        <path d="M0 -6 Q1 -1 5 0 Q1 1 0 6 Q-1 1 -5 0 Q-1 -1 0 -6Z" fill="#f9f5d0"/>
+      </g>
+      <g transform="translate(215 105) scale(0.7)">
+        <path d="M0 -6 Q1 -1 5 0 Q1 1 0 6 Q-1 1 -5 0 Q-1 -1 0 -6Z" fill="#eff5cf"/>
+      </g>
+      <g id="capybara-reeds">
+        <path d="M29 182 Q31 159 25 146 M33 180 Q43 160 43 146 M220 170 Q229 155 238 151" fill="none" stroke="#679f83" stroke-width="2.1"/>
+        <path d="M30 167 Q20 166 18 156 Q27 157 30 167Z M39 161 Q36 152 40 149 Q43 158 39 161Z M227 161 Q224 151 229 146 Q233 153 227 161Z" fill="#679f83"/>
+      </g>
+    </g>
+    <!-- The character can move as a unit. Facial parts have their own IDs for expression changes. -->
+    <g id="capybara-character">
+      <g id="capybara-body">
+        <path d="M34 231 Q25 207 38 183 Q50 160 77 151 Q104 141 126 153 Q153 169 157 203 L168 229 Q108 249 34 231Z" fill="url(#capybara-coat)" stroke="#503b38" stroke-width="3.3"/>
+        <path d="M32 215 Q42 230 63 232 Q91 237 107 225 L130 204 L153 208 L163 228 Q103 247 35 230Z" fill="#ab6e4b"/>
+        <path d="M42 193 Q45 183 51 180 M49 193 L54 187" fill="none" stroke="#edbb7b" stroke-width="2.7"/>
+      </g>
+      <g id="capybara-head" style="transform-origin:111px 191px" data-head="">
+        <g id="capybara-ear-far">
+          <path d="M141 88 Q137 75 143 65 Q148 58 154 64 Q162 71 154 85Z" fill="#b57750" stroke="#503b38" stroke-width="3"/>
+          <path d="M146 80 Q144 71 150 68 Q154 73 150 81Z" fill="#916049"/>
+        </g>
+        <path d="M66 190 Q55 175 59 154 Q62 126 77 102 Q89 80 112 75 Q143 63 165 78 Q182 87 192 109 Q198 121 209 132 Q226 146 228 162 Q232 184 215 196 Q203 206 179 208 Q164 222 139 224 Q118 225 97 217 Q76 211 66 190Z" fill="url(#capybara-coat)" stroke="#503b38" stroke-width="3.3"/>
+        <path d="M67 176 Q74 196 95 203 Q109 208 124 202 Q140 197 149 185 Q164 196 191 195 Q206 193 220 183 Q211 200 178 205 Q162 221 139 221 Q115 223 94 212 Q74 202 67 190Z" fill="#b77c50"/>
+        <g id="capybara-ear-near" style="transform-origin:84px 102px">
+          <path d="M81 111 Q71 111 65 99 Q59 88 63 77 Q67 65 78 68 Q92 72 93 88 Q94 98 87 106" fill="url(#capybara-coat)" stroke="#503b38" stroke-width="3.1"/>
+          <path d="M79 100 Q70 97 69 85 Q69 77 75 77 Q86 78 86 89 Q86 96 79 100Z" fill="#a66b55"/>
+          <path d="M72 88 Q71 83 75 81 Q81 80 83 87 Q77 84 75 91Z" fill="#d79174"/>
+          <path d="M68 77 Q70 72 75 72" fill="none" stroke="#f5c887" stroke-width="2.4"/>
+        </g>
+        <path d="M92 104 Q97 93 103 91 M99 104 L105 98" fill="none" stroke="#f1bc79" stroke-width="2.6"/>
+        <path d="M124 106 Q134 100 143 104" fill="none" stroke="#a7704e" stroke-width="3.2" data-disappointed="M124 111 Q132 106 144 100" data-pleased="M123 104 Q133 96 144 101"/>
+        <g id="capybara-smiling-eyes" data-happy-eyes="" opacity="0">
+          <path d="M129 123 Q136 111 146 121" fill="none" stroke="#443138" stroke-width="3.8"/>
+        </g>
+        <g id="capybara-eye-near" style="transform-box:fill-box;transform-origin:center" data-eye="">
+          <ellipse cx="138" cy="122" rx="6.6" ry="8.8" fill="#392d36"/>
+          <ellipse cx="136.35" cy="118.656" rx="2.112" ry="2.112" fill="#fff7df"/>
+          <ellipse cx="139.848" cy="125.696" rx="0.924" ry="0.924" fill="#dda589"/>
+        </g>
+        <ellipse cx="127" cy="138" rx="8.4" ry="3.8" fill="#df9880"/>
+        <g id="capybara-warm-cheeks" data-blush="" opacity="0">
+          <ellipse cx="126" cy="136" rx="10" ry="4" fill="#e58a76"/>
+        </g>
+        <g id="capybara-muzzle" data-muzzle="">
+          <path d="M153 145 Q168 131 184 133 Q199 131 211 139 Q226 148 226 162 Q229 181 212 192 Q196 201 176 198 Q152 197 144 183 Q132 162 153 145Z" fill="url(#capybara-cheek)"/>
+          <g id="capybara-nose">
+            <path d="M195 135 Q205 133 214 142 Q224 149 225 159 Q219 162 211 157 Q200 154 194 147 Q189 140 195 135Z" fill="#89604e" stroke="#503b38" stroke-width="2.2"/>
+            <ellipse cx="207" cy="145" rx="4.2" ry="2.7" fill="#4e3c39"/>
+            <path d="M196 139 Q200 137 203 139" fill="none" stroke="#ba9271" stroke-width="2"/>
+          </g>
+          <g id="capybara-mouth">
+            <path d="M166 170 Q169 178 183 178 Q195 179 205 171 Q216 175 225 167" fill="none" stroke="#503b38" stroke-width="2.9" data-disappointed="M168 181 Q173 172 184 173 Q196 173 205 173 Q216 175 225 167" data-pleased="M162 165 Q167 182 183 180 Q198 179 205 168 Q215 173 225 165"/>
+          </g>
+          <path d="M174 158 l-7 -3 M174 163 l-9 0 M182 155 l-3 -3" fill="none" stroke="#ba845c" stroke-width="2"/>
+        </g>
+        <path d="M85 173 l4 5 M91 170 l4 5 M96 211 Q104 215 113 215" fill="none" stroke="#e6ae75" stroke-width="2.3"/>
+        <!-- The fruit moves with the head. Rotate it about its base for a balancing motion. -->
+        <g id="capybara-fruit" style="transform-origin:123px 77px" data-fruit="">
+          <ellipse cx="123" cy="77" rx="15.5" ry="3.2" fill="#b67e50"/>
+          <path d="M101 62 Q98 49 109 43 Q116 39 124 42 Q133 38 140 45 Q149 54 143 65 Q138 76 125 78 Q106 79 101 62Z" fill="url(#capybara-orange)" stroke="#87513c" stroke-width="2.7"/>
+          <path d="M108 54 Q109 48 115 47" fill="none" stroke="#ffdd92" stroke-width="3"/>
+          <path d="M123 43 Q120 38 122 32" fill="#866346" stroke="#73503e" stroke-width="2.8"/>
+          <path d="M123 39 Q128 23 145 27 Q142 39 126 40Z" fill="#528f70" stroke="#476b52" stroke-width="2"/>
+          <path d="M127 38 L139 30" fill="none" stroke="#8bb77d" stroke-width="1.6"/>
+          <ellipse cx="135" cy="61" rx="1.2" ry="1.2" fill="#dd8145"/>
+          <ellipse cx="132" cy="66" rx="1.5" ry="1.4" fill="#dd8145"/>
+        </g>
+      </g>
+    </g>
+    <!-- Foreground water can drift independently of the swimming character. -->
+    <g id="capybara-water">
+      <path d="M0 220 Q25 215 54 222 Q88 230 119 223 Q148 217 174 222 Q213 230 256 210 V256 H0Z" fill="#68b6a9"/>
+      <path d="M18 221 Q33 218 53 223 Q83 230 101 226 M128 222 Q146 218 163 221 M154 237 Q174 240 186 235" fill="none" stroke="#bce7cb" stroke-width="3.1"/>
+      <path d="M63 237 Q72 239 79 238 M196 217 L204 215" fill="none" stroke="#94d3bb" stroke-width="2.3"/>
+    </g>
+  </g>
+  <script><![CDATA[
+(() => {
+  "use strict";
+
+  const svg = document.documentElement;
+  let resetReaction = null;
+  const numbers = /-?(?:\d*\.\d+|\d+)/g;
+  const clamp = value => Math.max(0, Math.min(1, value));
+  function ease(value) {
+    const t = clamp(value);
+    return t * t * (3 - 2 * t);
+  }
+
+  // Breathing and blink timings in milliseconds. Distances use the 256-unit viewBox.
+  const rhythm = { cycle: 4900, rise: 0.6, width: 1.007, height: 1.006, firstBlink: 3900, blink: 205 };
+
+  // Idle owns the torso and the independent CSS scale of each eye.
+  // The answer animations can change expressions without restarting an inhale or blink.
+  function startIdle() {
+    const character = svg.querySelector('[id$="-character"]');
+    const eyes = [...svg.querySelectorAll("[data-eye]")];
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let breath;
+    let blinks = [];
+    let timer;
+
+    function clearMotion() {
+      clearTimeout(timer);
+      breath?.cancel();
+      breath = null;
+      blinks.forEach(animation => animation.cancel());
+      blinks = [];
+    }
+
+    function blink() {
+      // Finish an existing blink naturally if an answer arrives mid-blink.
+      // The independent scale property composes with the eye's reaction transform.
+      if (!resetReaction && !document.hidden) {
+        blinks = eyes.map(eye => eye.animate([
+          { scale: "1 1", offset: 0, easing: "ease-in-out" },
+          { scale: "1 .09", offset: 0.39 },
+          { scale: "1 .09", offset: 0.50, easing: "ease-in-out" },
+          { scale: "1 1", offset: 1 }
+        ], { duration: rhythm.blink }));
+      }
+      timer = setTimeout(blink, 3400 + Math.random() * 3300);
+    }
+
+    function refresh() {
+      clearMotion();
+      if (motion.matches) return;
+      // Anchor the inhale low on the torso. The face, hand, scarf and fruit
+      // follow the chest; the landscape and the water stay still.
+      const origin = "128px 235px";
+      const rest = "translateY(0px) scale(1, 1)";
+      const inhale = `translateY(${-rhythm.rise}px) scale(${rhythm.width}, ${rhythm.height})`;
+      breath = character.animate([
+        { transform: rest, transformOrigin: origin, offset: 0, easing: "ease-in-out" },
+        { transform: inhale, transformOrigin: origin, offset: 0.43, easing: "ease-in-out" },
+        { transform: rest, transformOrigin: origin, offset: 1 }
+      ], { duration: rhythm.cycle, iterations: Infinity });
+      timer = setTimeout(blink, rhythm.firstBlink + Math.random() * 650);
+    }
+
+    motion.addEventListener("change", refresh);
+    refresh();
+  }
+
+  // Artists can edit the control points in data-pleased and data-disappointed.
+  // Their command sequences must match the path's resting d attribute.
+  function morph(path, targetAttribute) {
+    const resting = path.getAttribute("d");
+    const from = resting.match(numbers).map(Number);
+    const to = path.getAttribute(targetAttribute).match(numbers).map(Number);
+    return {
+      draw(amount) {
+        let index = 0;
+        path.setAttribute("d", resting.replace(numbers, () => {
+          const i = index++;
+          return (from[i] + (to[i] - from[i]) * amount).toFixed(2);
+        }));
+      },
+      reset() { path.setAttribute("d", resting); }
+    };
+  }
+
+  function react(correct) {
+    // A new answer supersedes the previous one on this animal only.
+    resetReaction?.();
+
+    const head = svg.querySelector("[data-head]");
+    const muzzle = svg.querySelector("[data-muzzle]");
+    const eyes = [...svg.querySelectorAll("[data-eye]")];
+    const brows = svg.querySelector("[data-reveal-brows]");
+    const fruit = svg.querySelector("[data-fruit]");
+    const hand = svg.querySelector("[data-hand]");
+    const happyEyes = svg.querySelector("[data-happy-eyes]");
+    const cheeks = svg.querySelector("[data-blush]");
+    const target = correct ? "data-pleased" : "data-disappointed";
+    const paths = [...svg.querySelectorAll(`[${target}]`)].map(path => morph(path, target));
+    const styled = [head, muzzle, ...eyes, brows, fruit, hand, happyEyes, cheeks].filter(Boolean);
+    const originals = styled.map(node => node.getAttribute("style"));
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    let timer = 0;
+    let stopped = false;
+
+    function reset() {
+      if (stopped) return;
+      stopped = true;
+      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+      motion.removeEventListener("change", onPreferenceChange);
+      paths.forEach(path => path.reset());
+      styled.forEach((node, i) => {
+        if (originals[i] === null) node.removeAttribute("style");
+        else node.setAttribute("style", originals[i]);
+      });
+      resetReaction = null;
+    }
+
+    function pleased(amount, lift, wave) {
+      paths.forEach(path => path.draw(amount));
+      cheeks.style.opacity = 0.75 * amount;
+      head.style.transform = `translateY(${-3.6 * lift}px) rotate(${-1.6 * lift}deg)`;
+      for (const eye of eyes) {
+        if (happyEyes) {
+          // The closed crescent stays centred while the open eye narrows into it.
+          eye.style.opacity = 1 - amount;
+          eye.style.transform = `scaleY(${1 - 0.85 * amount})`;
+        } else {
+          eye.style.transform = `translateY(${-1.3 * amount}px) scale(${1 + 0.09 * amount})`;
+        }
+      }
+      if (happyEyes) happyEyes.style.opacity = amount;
+      if (hand) hand.style.transform = `rotate(${-8 * wave}deg)`;
+      if (fruit) fruit.style.transform = `rotate(${2.8 * lift}deg)`;
+    }
+
+    function disappointed(amount, turn) {
+      paths.forEach(path => path.draw(amount));
+      if (brows) brows.style.opacity = amount;
+      head.style.transform = `translate(${turn * 2.5}px, ${amount * 1.3}px) rotate(${turn * 2.1}deg) scaleX(${1 - Math.abs(turn) * 0.018})`;
+      muzzle.style.transform = `translateX(${turn * 3.2}px)`;
+      for (const eye of eyes) {
+        eye.style.transform = `translate(${turn * 1.5}px, ${amount * 1.8}px) scaleY(${1 - amount * 0.23})`;
+      }
+      if (fruit) fruit.style.transform = `rotate(${-turn * 2.4}deg)`;
+    }
+
+    // Keep the facial information available as a single still pose.
+    function stillCue() {
+      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+      if (correct) pleased(1, 0, 0);
+      else disappointed(1, 0);
+      timer = setTimeout(reset, 950);
+    }
+    function onPreferenceChange() {
+      if (motion.matches) stillCue();
+    }
+
+    const start = performance.now();
+    function tick(now) {
+      const elapsed = now - start;
+      if (elapsed >= 1550 || !svg.isConnected) {
+        reset();
+        return;
+      }
+      const amount = ease(elapsed / 230) * (1 - ease((elapsed - 1130) / 420));
+      if (correct) {
+        const phase = clamp((elapsed - 100) / 1020);
+        const lift = Math.sin(Math.PI * phase) ** 2;
+        const wave = Math.sin(phase * Math.PI * 3) * lift;
+        pleased(amount, lift, wave);
+      } else {
+        const phase = clamp((elapsed - 150) / 1030);
+        const turn = Math.sin(phase * Math.PI * 3) * Math.sin(phase * Math.PI) * (1.35 - 0.65 * phase);
+        disappointed(amount, turn);
+      }
+      frame = requestAnimationFrame(tick);
+    }
+
+    resetReaction = reset;
+    motion.addEventListener("change", onPreferenceChange);
+    if (motion.matches) stillCue();
+    else frame = requestAnimationFrame(tick);
+  }
+
+  // Public game API, available when the embedding object's load event fires.
+  // Both calls play once, then the avatar continues idling automatically.
+  window.avatar = Object.freeze({
+    correct() { react(true); },
+    incorrect() { react(false); }
+  });
+
+  startIdle();
+})();
+]]></script>
+</svg>

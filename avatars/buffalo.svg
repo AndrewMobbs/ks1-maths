@@ -1,0 +1,334 @@
+<?xml version="1.0" ?>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="buffalo-title buffalo-description" stroke-linejoin="round" stroke-linecap="round" data-feedback-avatar="buffalo">
+  <!-- Game integration: embed this file in a same-origin HTML object or iframe.
+       After load, call element.contentWindow.avatar.correct() or .incorrect().
+       Idle begins on load and continues automatically after each reaction. -->
+  <!-- Edit the data-pleased and data-disappointed targets to tune each facial expression. -->
+  <title id="buffalo-title">Buffalo in the meadow</title>
+  <desc id="buffalo-description">A smiling shaggy buffalo with ivory horns and a green neckerchief in a sunny meadow.</desc>
+  <!-- Palette and circular crop. All artwork uses the same 256-unit coordinate system. -->
+  <defs>
+    <clipPath id="buffalo-crop">
+      <circle cx="128" cy="128" r="123"/>
+    </clipPath>
+    <linearGradient id="buffalo-sky" x1="0%" x2="35%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffde85"/>
+      <stop offset="100%" stop-color="#ffedbf"/>
+    </linearGradient>
+    <linearGradient id="buffalo-coat" x1="0%" x2="35%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#d8955c"/>
+      <stop offset="65%" stop-color="#bd734b"/>
+      <stop offset="100%" stop-color="#a35a43"/>
+    </linearGradient>
+    <linearGradient id="buffalo-curls" x1="0%" x2="35%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#bc7249"/>
+      <stop offset="100%" stop-color="#8f4f41"/>
+    </linearGradient>
+    <linearGradient id="buffalo-muzzle-colour" x1="0%" x2="35%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#f7c196"/>
+      <stop offset="100%" stop-color="#dfa080"/>
+    </linearGradient>
+    <clipPath id="buffalo-grin-clip">
+      <path d="M112 187 Q126 199 144 184 Q126 199 112 187Z" data-pleased="M108 181 Q127 190 148 177 Q129 214 108 181Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#buffalo-crop)">
+    <g id="buffalo-background">
+      <circle cx="128" cy="128" r="124" fill="url(#buffalo-sky)"/>
+      <ellipse cx="189" cy="61" rx="18" ry="18" fill="#fff2bc"/>
+      <path d="M0 175 Q39 149 76 168 T173 161 Q211 141 256 157 V256 H0Z" fill="#eed38c"/>
+      <path d="M0 202 Q57 166 111 195 T256 175 V256 H0Z" fill="#ddbd77"/>
+      <path d="M25 194 Q29 182 27 169 M28 181 Q21 177 20 174 M28 176 Q34 170 34 166 M222 202 Q226 183 233 173 M227 187 Q235 185 238 181" fill="none" stroke="#b69a63" stroke-width="2.2"/>
+      <g transform="translate(65 52) scale(0.8)">
+        <path d="M0 -6 Q1 -1 5 0 Q1 1 0 6 Q-1 1 -5 0 Q-1 -1 0 -6Z" fill="#fff7d0"/>
+      </g>
+      <g transform="translate(22 133) scale(0.6)">
+        <path d="M0 -6 Q1 -1 5 0 Q1 1 0 6 Q-1 1 -5 0 Q-1 -1 0 -6Z" fill="#fff7d0"/>
+      </g>
+    </g>
+    <!-- The character can move as a unit. Facial parts have their own IDs for expression changes. -->
+    <g id="buffalo-character">
+      <g id="buffalo-body">
+        <path d="M52 263 Q51 226 76 211 Q91 199 107 200 L149 196 Q180 198 199 219 Q211 232 212 263Z" fill="url(#buffalo-coat)" stroke="#50333a" stroke-width="3.2"/>
+        <path d="M147 205 Q184 211 191 263 H115Z" fill="#ad6447"/>
+        <path d="M71 244 Q75 235 83 229 M77 245 L83 238" fill="none" stroke="#e8ac75" stroke-width="2.4"/>
+      </g>
+      <g id="buffalo-neckerchief">
+        <path d="M82 204 Q119 220 168 197 L178 204 Q169 216 151 220 L107 247 Q102 249 99 244 L86 221Z" fill="#378f85" stroke="#50333a" stroke-width="3"/>
+        <path d="M86 208 Q117 225 161 205 Q145 222 101 230Z" fill="#69ba9d"/>
+        <path d="M102 239 Q112 234 123 230" fill="none" stroke="#f9d98b" stroke-width="2.4"/>
+        <path d="M165 211 Q184 207 193 214 Q187 223 171 222 Q183 230 180 239 Q166 234 161 219Z" fill="#459e90" stroke="#50333a" stroke-width="2.7"/>
+        <ellipse cx="165" cy="216" rx="7" ry="6" fill="#75bda2" stroke="#50333a" stroke-width="2.5"/>
+      </g>
+      <!-- Rotate the head about its neck. Scale either eye vertically for a blink. -->
+      <g id="buffalo-head" style="transform-origin:128px 205px" data-head="">
+        <g id="buffalo-ear-left">
+          <g transform="translate(70 126) rotate(-7)">
+            <path d="M0 0 Q-14 -13 -29 -8 Q-34 -7 -31 -2 Q-22 17 -3 12Z" fill="#a05c48" stroke="#50333a" stroke-width="3"/>
+            <path d="M-6 6 Q-16 -3 -25 -3 Q-19 6 -9 9Z" fill="#e5a18a"/>
+          </g>
+        </g>
+        <g id="buffalo-ear-right">
+          <g transform="translate(184 123) scale(-1 1)">
+            <path d="M0 0 Q-14 -13 -29 -8 Q-34 -7 -31 -2 Q-22 17 -3 12Z" fill="#a05c48" stroke="#50333a" stroke-width="3"/>
+            <path d="M-6 6 Q-16 -3 -25 -3 Q-19 6 -9 9Z" fill="#e5a18a"/>
+          </g>
+        </g>
+        <g id="buffalo-horn-left">
+          <g transform="translate(77 109) rotate(-8)">
+            <path d="M0 0 C-23 1 -36 -13 -35 -34 Q-35 -39 -32 -36 Q-22 -16 -1 -20 Q9 -15 0 0Z" fill="#fff0c2" stroke="#50333a" stroke-width="3"/>
+            <path d="M-32 -24 Q-24 -10 -1 -12 L0 -2 Q-24 0 -32 -24Z" fill="#d6b48b"/>
+          </g>
+        </g>
+        <g id="buffalo-horn-right">
+          <g transform="translate(179 109) scale(-1 1) rotate(-7)">
+            <path d="M0 0 C-23 1 -36 -13 -35 -34 Q-35 -39 -32 -36 Q-22 -16 -1 -20 Q9 -15 0 0Z" fill="#fff0c2" stroke="#50333a" stroke-width="3"/>
+            <path d="M-32 -24 Q-24 -10 -1 -12 L0 -2 Q-24 0 -32 -24Z" fill="#d6b48b"/>
+          </g>
+        </g>
+        <path d="M65 111 Q70 79 105 78 Q150 60 179 99 Q194 118 192 147 L198 155 L190 157 Q190 175 177 188 L180 194 L166 194 Q150 213 132 216 L124 227 L117 219 L107 223 L106 214 Q84 207 73 193 L68 195 L68 185 Q56 174 56 157 L50 154 L57 143 Q56 124 65 111Z" fill="#7c4540" stroke="#50333a" stroke-width="3.4"/>
+        <path d="M72 135 Q71 109 94 103 Q131 86 161 105 Q184 112 183 143 Q180 169 163 186 Q127 206 93 188 Q74 177 72 158Z" fill="url(#buffalo-coat)"/>
+        <path d="M64 159 L68 168 M72 170 L76 176 M179 167 L174 177 M113 207 L119 210" fill="none" stroke="#af6a4a" stroke-width="2.6"/>
+        <g id="buffalo-forelock">
+          <path d="M64 120 Q56 109 63 98 Q54 90 66 80 Q66 64 86 61 Q91 46 107 51 Q119 35 137 45 Q152 34 167 51 Q180 51 182 65 Q196 72 189 88 Q203 103 189 113 Q192 125 179 129 Q177 120 167 120 Q156 126 146 119 Q138 132 122 126 Q115 139 101 132 Q108 128 105 122 Q90 130 80 120 Q68 127 64 120Z" fill="url(#buffalo-curls)" stroke="#50333a" stroke-width="3.4"/>
+          <path d="M70 85 Q72 74 84 74 Q84 62 96 61 M107 60 Q114 49 126 54 M139 51 Q146 46 154 51" fill="none" stroke="#df995c" stroke-width="3.6"/>
+          <path d="M73 106 Q76 114 84 111 M115 109 Q118 120 129 117 Q138 115 136 106 M155 97 Q160 106 171 99" fill="none" stroke="#7c4540" stroke-width="2.8"/>
+        </g>
+        <path id="buffalo-brows" data-reveal-brows="" d="M87 139 Q93 137 100 133 M152 130 Q160 133 166 136" fill="none" stroke="#805146" stroke-width="2.7" opacity="0"/>
+        <g id="buffalo-smiling-eyes" data-happy-eyes="" opacity="0">
+          <path d="M87 149 Q94 138 101 147 M151 146 Q158 135 165 144" fill="none" stroke="#443138" stroke-width="3.8"/>
+        </g>
+        <g id="buffalo-eye-left" style="transform-box:fill-box;transform-origin:center" data-eye="">
+          <ellipse cx="94" cy="148" rx="6.6" ry="9" fill="#392d36"/>
+          <ellipse cx="92.35" cy="144.58" rx="2.112" ry="2.112" fill="#fff7df"/>
+          <ellipse cx="95.848" cy="151.78" rx="0.924" ry="0.924" fill="#dda589"/>
+        </g>
+        <g id="buffalo-eye-right" style="transform-box:fill-box;transform-origin:center" data-eye="">
+          <ellipse cx="158" cy="145" rx="6.6" ry="9" fill="#392d36"/>
+          <ellipse cx="156.35" cy="141.58" rx="2.112" ry="2.112" fill="#fff7df"/>
+          <ellipse cx="159.848" cy="148.78" rx="0.924" ry="0.924" fill="#dda589"/>
+        </g>
+        <ellipse cx="82" cy="162" rx="7" ry="3.5" fill="#dc9276"/>
+        <ellipse cx="170" cy="158" rx="7" ry="3.5" fill="#dc9276"/>
+        <g id="buffalo-warm-cheeks" data-blush="" opacity="0">
+          <ellipse cx="81" cy="160" rx="8" ry="4" fill="#e58a76"/>
+          <ellipse cx="171" cy="157" rx="8" ry="4" fill="#e58a76"/>
+        </g>
+        <g id="buffalo-muzzle" data-muzzle="">
+          <path d="M85 174 Q84 160 102 157 Q120 152 138 153 Q158 150 168 162 Q182 181 164 194 Q150 206 124 207 Q100 206 89 193 Q81 185 85 174Z" fill="url(#buffalo-muzzle-colour)" stroke="#50333a" stroke-width="3"/>
+          <ellipse cx="106" cy="171" rx="6" ry="3.9" fill="#80504a"/>
+          <ellipse cx="148" cy="168" rx="6" ry="3.9" fill="#80504a"/>
+          <g id="buffalo-mouth">
+            <g id="buffalo-open-smile" clip-path="url(#buffalo-grin-clip)">
+              <rect x="100" y="166" width="70" height="46" fill="#68404a"/>
+              <path d="M117 199 Q125 182 140 191 L143 204 H115Z" fill="#ec978b"/>
+            </g>
+            <path d="M112 187 Q126 199 144 184" fill="none" stroke="#50333a" stroke-width="3.4" data-disappointed="M114 192 Q126 182 142 190" data-pleased="M108 181 Q127 190 148 177"/>
+          </g>
+          <ellipse cx="98" cy="179" rx="1.5" ry="1.5" fill="#b67c68"/>
+          <ellipse cx="102" cy="183" rx="1.2" ry="1.2" fill="#b67c68"/>
+          <ellipse cx="154" cy="177" rx="1.5" ry="1.5" fill="#b67c68"/>
+        </g>
+      </g>
+    </g>
+  </g>
+  <script><![CDATA[
+(() => {
+  "use strict";
+
+  const svg = document.documentElement;
+  let resetReaction = null;
+  const numbers = /-?(?:\d*\.\d+|\d+)/g;
+  const clamp = value => Math.max(0, Math.min(1, value));
+  function ease(value) {
+    const t = clamp(value);
+    return t * t * (3 - 2 * t);
+  }
+
+  // Breathing and blink timings in milliseconds. Distances use the 256-unit viewBox.
+  const rhythm = { cycle: 4050, rise: 0.9, width: 1.008, height: 1.009, firstBlink: 2300, blink: 180 };
+
+  // Idle owns the torso and the independent CSS scale of each eye.
+  // The answer animations can change expressions without restarting an inhale or blink.
+  function startIdle() {
+    const character = svg.querySelector('[id$="-character"]');
+    const eyes = [...svg.querySelectorAll("[data-eye]")];
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let breath;
+    let blinks = [];
+    let timer;
+
+    function clearMotion() {
+      clearTimeout(timer);
+      breath?.cancel();
+      breath = null;
+      blinks.forEach(animation => animation.cancel());
+      blinks = [];
+    }
+
+    function blink() {
+      // Finish an existing blink naturally if an answer arrives mid-blink.
+      // The independent scale property composes with the eye's reaction transform.
+      if (!resetReaction && !document.hidden) {
+        blinks = eyes.map(eye => eye.animate([
+          { scale: "1 1", offset: 0, easing: "ease-in-out" },
+          { scale: "1 .09", offset: 0.39 },
+          { scale: "1 .09", offset: 0.50, easing: "ease-in-out" },
+          { scale: "1 1", offset: 1 }
+        ], { duration: rhythm.blink }));
+      }
+      timer = setTimeout(blink, 3400 + Math.random() * 3300);
+    }
+
+    function refresh() {
+      clearMotion();
+      if (motion.matches) return;
+      // Anchor the inhale low on the torso. The face, hand, scarf and fruit
+      // follow the chest; the landscape and the water stay still.
+      const origin = "128px 235px";
+      const rest = "translateY(0px) scale(1, 1)";
+      const inhale = `translateY(${-rhythm.rise}px) scale(${rhythm.width}, ${rhythm.height})`;
+      breath = character.animate([
+        { transform: rest, transformOrigin: origin, offset: 0, easing: "ease-in-out" },
+        { transform: inhale, transformOrigin: origin, offset: 0.43, easing: "ease-in-out" },
+        { transform: rest, transformOrigin: origin, offset: 1 }
+      ], { duration: rhythm.cycle, iterations: Infinity });
+      timer = setTimeout(blink, rhythm.firstBlink + Math.random() * 650);
+    }
+
+    motion.addEventListener("change", refresh);
+    refresh();
+  }
+
+  // Artists can edit the control points in data-pleased and data-disappointed.
+  // Their command sequences must match the path's resting d attribute.
+  function morph(path, targetAttribute) {
+    const resting = path.getAttribute("d");
+    const from = resting.match(numbers).map(Number);
+    const to = path.getAttribute(targetAttribute).match(numbers).map(Number);
+    return {
+      draw(amount) {
+        let index = 0;
+        path.setAttribute("d", resting.replace(numbers, () => {
+          const i = index++;
+          return (from[i] + (to[i] - from[i]) * amount).toFixed(2);
+        }));
+      },
+      reset() { path.setAttribute("d", resting); }
+    };
+  }
+
+  function react(correct) {
+    // A new answer supersedes the previous one on this animal only.
+    resetReaction?.();
+
+    const head = svg.querySelector("[data-head]");
+    const muzzle = svg.querySelector("[data-muzzle]");
+    const eyes = [...svg.querySelectorAll("[data-eye]")];
+    const brows = svg.querySelector("[data-reveal-brows]");
+    const fruit = svg.querySelector("[data-fruit]");
+    const hand = svg.querySelector("[data-hand]");
+    const happyEyes = svg.querySelector("[data-happy-eyes]");
+    const cheeks = svg.querySelector("[data-blush]");
+    const target = correct ? "data-pleased" : "data-disappointed";
+    const paths = [...svg.querySelectorAll(`[${target}]`)].map(path => morph(path, target));
+    const styled = [head, muzzle, ...eyes, brows, fruit, hand, happyEyes, cheeks].filter(Boolean);
+    const originals = styled.map(node => node.getAttribute("style"));
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    let timer = 0;
+    let stopped = false;
+
+    function reset() {
+      if (stopped) return;
+      stopped = true;
+      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+      motion.removeEventListener("change", onPreferenceChange);
+      paths.forEach(path => path.reset());
+      styled.forEach((node, i) => {
+        if (originals[i] === null) node.removeAttribute("style");
+        else node.setAttribute("style", originals[i]);
+      });
+      resetReaction = null;
+    }
+
+    function pleased(amount, lift, wave) {
+      paths.forEach(path => path.draw(amount));
+      cheeks.style.opacity = 0.75 * amount;
+      head.style.transform = `translateY(${-3.6 * lift}px) rotate(${-1.6 * lift}deg)`;
+      for (const eye of eyes) {
+        if (happyEyes) {
+          // The closed crescent stays centred while the open eye narrows into it.
+          eye.style.opacity = 1 - amount;
+          eye.style.transform = `scaleY(${1 - 0.85 * amount})`;
+        } else {
+          eye.style.transform = `translateY(${-1.3 * amount}px) scale(${1 + 0.09 * amount})`;
+        }
+      }
+      if (happyEyes) happyEyes.style.opacity = amount;
+      if (hand) hand.style.transform = `rotate(${-8 * wave}deg)`;
+      if (fruit) fruit.style.transform = `rotate(${2.8 * lift}deg)`;
+    }
+
+    function disappointed(amount, turn) {
+      paths.forEach(path => path.draw(amount));
+      if (brows) brows.style.opacity = amount;
+      head.style.transform = `translate(${turn * 2.5}px, ${amount * 1.3}px) rotate(${turn * 2.1}deg) scaleX(${1 - Math.abs(turn) * 0.018})`;
+      muzzle.style.transform = `translateX(${turn * 3.2}px)`;
+      for (const eye of eyes) {
+        eye.style.transform = `translate(${turn * 1.5}px, ${amount * 1.8}px) scaleY(${1 - amount * 0.23})`;
+      }
+      if (fruit) fruit.style.transform = `rotate(${-turn * 2.4}deg)`;
+    }
+
+    // Keep the facial information available as a single still pose.
+    function stillCue() {
+      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+      if (correct) pleased(1, 0, 0);
+      else disappointed(1, 0);
+      timer = setTimeout(reset, 950);
+    }
+    function onPreferenceChange() {
+      if (motion.matches) stillCue();
+    }
+
+    const start = performance.now();
+    function tick(now) {
+      const elapsed = now - start;
+      if (elapsed >= 1550 || !svg.isConnected) {
+        reset();
+        return;
+      }
+      const amount = ease(elapsed / 230) * (1 - ease((elapsed - 1130) / 420));
+      if (correct) {
+        const phase = clamp((elapsed - 100) / 1020);
+        const lift = Math.sin(Math.PI * phase) ** 2;
+        const wave = Math.sin(phase * Math.PI * 3) * lift;
+        pleased(amount, lift, wave);
+      } else {
+        const phase = clamp((elapsed - 150) / 1030);
+        const turn = Math.sin(phase * Math.PI * 3) * Math.sin(phase * Math.PI) * (1.35 - 0.65 * phase);
+        disappointed(amount, turn);
+      }
+      frame = requestAnimationFrame(tick);
+    }
+
+    resetReaction = reset;
+    motion.addEventListener("change", onPreferenceChange);
+    if (motion.matches) stillCue();
+    else frame = requestAnimationFrame(tick);
+  }
+
+  // Public game API, available when the embedding object's load event fires.
+  // Both calls play once, then the avatar continues idling automatically.
+  window.avatar = Object.freeze({
+    correct() { react(true); },
+    incorrect() { react(false); }
+  });
+
+  startIdle();
+})();
+]]></script>
+</svg>

@@ -1,0 +1,29 @@
+/*
+ * The delivered animals, sized. That is all this sheet does.
+ *
+ * The artists' SVGs carry their own circular crop and their own palette, so there is no fill
+ * or border to set here — the border-radius only clips the square box around a drawing that is
+ * already a circle.
+ *
+ * This is also where the project's old rule for the animals went — "they never need a JS
+ * animation loop", written for the flat mascots, whose six celebrations and the sad shake were
+ * keyframes in `mascot.css` (deleted with them, along with `--beat-right` / `--beat-miss` and
+ * the animals' colours, which are no longer anything to colour). The illustrated animals arrive
+ * from the artists authored the other way round: breath, blink and reaction are driven through
+ * the picture's own hooks, so the motion now lives in `src/ui/avatar-runtime.ts` and a
+ * stylesheet cannot express it. What holds it in place is not a keyframe assertion but
+ * `test/build/avatar-parity.test.ts`, which drives this runtime and the delivered files side by
+ * side under one clock and requires the same numbers. The reduced-motion promise is unchanged in
+ * behaviour: still, at the pose the gesture was going to reach, held for the beat.
+ */
+.avatar {
+  display: block;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.avatar svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
