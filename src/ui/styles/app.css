@@ -209,6 +209,8 @@ button:disabled { cursor: default; }
 .draw-buttons { display: flex; flex-direction: column; gap: 12px; max-width: 250px; }
 .hand-buttons { display: flex; align-items: center; gap: 12px; }
 .hand-buttons__label { font-size: 20px; font-weight: 700; width: 110px; text-align: center; }
+/* Held down to keep turning: no text selection or long-press menu on a tablet. */
+.hand-buttons__turn { touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 
 .cuboid { display: block; height: auto; max-height: 260px; }
 .parts, .array, .numberline { display: block; max-width: 100%; height: auto; }

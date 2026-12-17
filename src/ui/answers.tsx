@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from "preact/hooks";
+import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import type {
   TallyQuestion,
   BoxesQuestion,
@@ -433,22 +433,68 @@ function ClockDrawInput({ question, locked, onChange }: InputProps<ClockDrawQues
       <div class="draw-buttons">
         <p class="hint">Drag the hands, or tap to turn them.</p>
         <HandButtons label="long hand" disabled={locked} onTurn={(by) => setHands((h) => ({ ...h, minute: (h.minute + by * 30 + 360) % 360, moved: true }))} testid="minute" />
-        <HandButtons label="short hand" disabled={locked} onTurn={(by) => setHands((h) => ({ ...h, hour: (h.hour + by * 15 + 360) % 360, moved: true }))} testid="hour" />
+        {/* A quarter of an hour a step, as dragging snaps to: quarter past 8 is a quarter of the way to 9. */}
+        <HandButtons label="short hand" disabled={locked} onTurn={(by) => setHands((h) => ({ ...h, hour: (h.hour + by * 7.5 + 360) % 360, moved: true }))} testid="hour" />
       </div>
     </div>
   );
 }
 
+/** How long a button is held before the hand starts turning by itself, and how fast it then goes. */
+export const HOLD_DELAY_MS = 400;
+export const HOLD_REPEAT_MS = 110;
+
+/**
+ * Turn a hand back or on. A tap is one step; held down, the hand keeps turning, so the short
+ * hand can go a long way round without dozens of taps. Keyboard presses arrive as clicks.
+ */
 function HandButtons({ label, disabled, onTurn, testid }: { label: string; disabled: boolean; onTurn: (by: number) => void; testid: string }) {
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Set while a pointer press is being handled, so the click that follows it is not a second step.
+  const pressed = useRef(false);
+  const stop = (): void => {
+    if (timer.current !== null) clearTimeout(timer.current);
+    timer.current = null;
+  };
+  useEffect(() => stop, []);
+  useEffect(() => {
+    if (disabled) stop();
+  }, [disabled]);
+  const button = (by: number, glyph: string, name: string, which: string) => (
+    <button
+      type="button"
+      class="chip chip--small hand-buttons__turn"
+      data-testid={`${testid}-${which}`}
+      aria-label={`turn the ${label} ${name}`}
+      disabled={disabled}
+      onPointerDown={(e) => {
+        if (disabled || e.button !== 0) return;
+        pressed.current = true;
+        onTurn(by);
+        stop();
+        const repeat = (): void => {
+          onTurn(by);
+          timer.current = setTimeout(repeat, HOLD_REPEAT_MS);
+        };
+        timer.current = setTimeout(repeat, HOLD_DELAY_MS);
+      }}
+      onPointerUp={stop}
+      onPointerLeave={stop}
+      onPointerCancel={stop}
+      onContextMenu={(e) => e.preventDefault()}
+      onClick={() => {
+        if (pressed.current) pressed.current = false;
+        else onTurn(by);
+      }}
+    >
+      {glyph}
+    </button>
+  );
   return (
     <div class="hand-buttons">
-      <button type="button" class="chip chip--small" data-testid={`${testid}-back`} aria-label={`turn the ${label} back`} disabled={disabled} onClick={() => onTurn(-1)}>
-        ↺
-      </button>
+      {button(-1, "↺", "back", "back")}
       <span class="hand-buttons__label">{label}</span>
-      <button type="button" class="chip chip--small" data-testid={`${testid}-on`} aria-label={`turn the ${label} on`} disabled={disabled} onClick={() => onTurn(1)}>
-        ↻
-      </button>
+      {button(1, "↻", "on", "on")}
     </div>
   );
 }

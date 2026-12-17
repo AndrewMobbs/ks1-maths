@@ -129,7 +129,8 @@ async function answer(page: Page, q: Question, wrong: boolean): Promise<void> {
     }
     case "clock-draw": {
       for (let i = 0; i < q.m / 5; i++) await click(page, '[data-testid="minute-on"]');
-      const steps = Math.floor(hourAngleOf(q.h, q.m) / 15) + (wrong ? 2 : 0);
+      // A quarter of an hour (7.5°) a tap: every time asked for is exactly reachable. Wrong is an hour off.
+      const steps = hourAngleOf(q.h, q.m) / 7.5 + (wrong ? 4 : 0);
       for (let i = 0; i < steps; i++) await click(page, '[data-testid="hour-on"]');
       if (q.m === 0 && steps === 0) {
         // Twelve o'clock: the hands start there, so turn one away and back to say "I mean it".

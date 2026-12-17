@@ -5,6 +5,7 @@ import { buildRound, TOPICS } from "../../src/engine/paper.ts";
 import { rngFromSeed } from "../../src/engine/rng.ts";
 import type { Mode, Question } from "../../src/engine/types.ts";
 import { App } from "../../src/ui/app.tsx";
+import { HOLD_DELAY_MS, HOLD_REPEAT_MS } from "../../src/ui/answers.tsx";
 import { BEAT_RIGHT_MS } from "../../src/ui/play.tsx";
 import { PROGRESS_KEY } from "../../src/ui/progress-store.ts";
 
@@ -288,6 +289,55 @@ describe("widgets", () => {
     click(container, '[data-testid="minute-on"]');
     expect($(container, '[data-hand="minute"]').getAttribute("transform")).toBe("rotate(90 100 100)");
     expect(checkable(container)).toBe(true);
+  });
+
+  it("clock drawing: quarter past can be drawn exactly with the buttons", () => {
+    // Capybara's "Draw the hands to show quarter past 8": the short hand a quarter of the way to 9.
+    for (let seed = 0; seed < 500; seed++) {
+      const q = buildRound({ kind: "topic", topic: "clocks" }, "capybara", rngFromSeed(seed))[0]!;
+      if (q.kind !== "clock-draw" || q.m !== 15) continue;
+      const { container } = render(<App seed={seed} />);
+      click(container, '[data-level="capybara"]');
+      click(container, '[data-mode="clocks"]');
+      for (let i = 0; i < 3; i++) click(container, '[data-testid="minute-on"]');
+      const steps = ((q.h % 12) * 30 + 7.5) / 7.5;
+      for (let i = 0; i < steps; i++) click(container, '[data-testid="hour-on"]');
+      expect($(container, '[data-hand="hour"]').getAttribute("transform")).toBe(`rotate(${(q.h % 12) * 30 + 7.5} 100 100)`);
+      click(container, '[data-testid="check"]');
+      expect(container.querySelector('[data-testid="reveal"]')).toBeNull();
+      return;
+    }
+    throw new Error("no quarter-past drawing in 500 seeds");
+  });
+
+  it("clock drawing: holding a button keeps the hand turning; the click after a press is not a second step", () => {
+    const { container } = first({ kind: "topic", topic: "clocks" }, "baboon", "clock-draw");
+    const hour = () => $(container, '[data-hand="hour"]').getAttribute("transform");
+    const on = $(container, '[data-testid="hour-on"]');
+    // A tap: press, release, click — one step.
+    act(() => {
+      fireEvent.pointerDown(on, { button: 0 });
+      fireEvent.pointerUp(on, { button: 0 });
+      fireEvent.click(on);
+    });
+    expect(hour()).toBe("rotate(7.5 100 100)");
+    // Held: one step at once, then one every HOLD_REPEAT_MS after HOLD_DELAY_MS.
+    act(() => {
+      fireEvent.pointerDown(on, { button: 0 });
+    });
+    act(() => {
+      vi.advanceTimersByTime(HOLD_DELAY_MS + 3 * HOLD_REPEAT_MS);
+    });
+    act(() => {
+      fireEvent.pointerUp(on, { button: 0 });
+      fireEvent.click(on);
+    });
+    expect(hour()).toBe(`rotate(${7.5 * (1 + 1 + 4)} 100 100)`);
+    // Let go: it stops.
+    act(() => {
+      vi.advanceTimersByTime(2000);
+    });
+    expect(hour()).toBe("rotate(45 100 100)");
   });
 
   it("block graph: tapping a block sets the column, tapping the top again lowers it", () => {
