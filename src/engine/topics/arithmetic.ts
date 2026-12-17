@@ -1,5 +1,5 @@
 import type { Level, NumberQuestion, Rng } from "../types.ts";
-import { MINUS, int, pick, until } from "../util.ts";
+import { MINUS, int, pick, until, type Deal, randomDeal } from "../util.ts";
 
 /**
  * Adding and taking away: sums and differences written out, a missing number, and "What is 5
@@ -16,8 +16,8 @@ const FORMS: Record<Level, Form[]> = {
 const crossesTen = (a: number, b: number): boolean => (a % 10) + (b % 10) >= 10;
 const borrows = (a: number, b: number): boolean => a % 10 < b % 10;
 
-export function arithmetic(level: Level, rng: Rng): NumberQuestion {
-  const form = pick(rng, FORMS[level]);
+export function arithmetic(level: Level, rng: Rng, deal: Deal = randomDeal(rng)): NumberQuestion {
+  const form = deal("form", FORMS[level]);
   const q = (before: string, answer: number, after = ""): NumberQuestion => ({
     topic: "arithmetic",
     kind: "number",

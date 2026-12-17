@@ -7,7 +7,7 @@ import type {
   Relation,
   Rng,
 } from "../types.ts";
-import { int, money, pick, until } from "../util.ts";
+import { int, money, pick, until, type Deal, randomDeal } from "../util.ts";
 
 /** UK coins, in pence. */
 export const COINS = [1, 2, 5, 10, 20, 50, 100, 200] as const;
@@ -108,12 +108,12 @@ export function sayTime(h: number, m: number): string {
 }
 
 /** Clocks: read one ("½ past ___"), and draw one ("Draw ¼ past 9"). */
-export function clocks(level: Level, rng: Rng): ClockReadQuestion | ClockDrawQuestion {
-  const relation = pick(rng, RELATIONS_BY_LEVEL[level]);
+export function clocks(level: Level, rng: Rng, deal: Deal = randomDeal(rng)): ClockReadQuestion | ClockDrawQuestion {
+  const relation = deal("relation", RELATIONS_BY_LEVEL[level]);
   const said = int(rng, 1, 12);
   const m = MINUTE[relation];
   const h = relation === "quarter to" ? ((said + 10) % 12) + 1 : said;
-  if (rng() < 0.5) {
+  if (deal("kind", ["read", "draw"]) === "read") {
     return { topic: "clocks", kind: "clock-read", prompt: "What time does the clock show?", h, m, relations: RELATIONS_BY_LEVEL[level] };
   }
   return { topic: "clocks", kind: "clock-draw", prompt: `Draw the hands to show ${sayTime(h, m)}.`, h, m };

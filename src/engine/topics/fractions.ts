@@ -1,5 +1,5 @@
 import type { ChoiceQuestion, Level, NumberQuestion, PartShape, Rng, ShadeQuestion } from "../types.ts";
-import { int, pick, shuffled } from "../util.ts";
+import { int, pick, shuffled, type Deal, randomDeal } from "../util.ts";
 
 /**
  * Fractions, from the Year 1 and 2 curriculum: halves, quarters and
@@ -24,13 +24,13 @@ const KNOWN: Record<Level, [number, number][]> = {
 
 const shapeFor = (rng: Rng, parts: number): PartShape => (parts === 4 ? pick(rng, ["bar", "circle", "grid"] as const) : pick(rng, ["bar", "circle"] as const));
 
-export function fractions(level: Level, rng: Rng): NumberQuestion | ChoiceQuestion | ShadeQuestion {
-  const form = pick(rng, {
+export function fractions(level: Level, rng: Rng, deal: Deal = randomDeal(rng)): NumberQuestion | ChoiceQuestion | ShadeQuestion {
+  const form = deal("form", {
     buffalo: ["shade", "name", "of", "of"],
     capybara: ["shade", "name", "of", "of"],
     baboon: ["shade", "shade", "shade", "name", "name", "name", "of", "of", "of", "of", "same"],
   }[level]);
-  const [n, d] = pick(rng, KNOWN[level]);
+  const [n, d] = deal("fraction", KNOWN[level]);
 
   if (form === "shade") {
     // Baboon sometimes shades three quarters of a bar of eight: the same fraction, more parts.

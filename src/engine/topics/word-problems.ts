@@ -1,5 +1,5 @@
 import type { Level, NumberQuestion, Rng } from "../types.ts";
-import { capitalise, int, pick, shuffled, until } from "../util.ts";
+import { capitalise, int, pick, shuffled, until, type Deal, randomDeal } from "../util.ts";
 
 /**
  * Word problems: a short story with one sum in it. Each template is one way of
@@ -175,6 +175,6 @@ const TEMPLATES: Record<Level, Template[]> = {
   baboon: [threeColours, threeColours, lost, lost, given, difference, leaving, groupsOf, sharing, change],
 };
 
-export function wordProblems(level: Level, rng: Rng): NumberQuestion {
-  return pick(rng, TEMPLATES[level])(level, rng);
+export function wordProblems(level: Level, rng: Rng, deal: Deal = randomDeal(rng)): NumberQuestion {
+  return deal("template", TEMPLATES[level])(level, rng);
 }

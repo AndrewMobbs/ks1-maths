@@ -1,5 +1,5 @@
 import type { BoxesQuestion, Level, NumberQuestion, OrderQuestion, Rng, SelectQuestion } from "../types.ts";
-import { capitalise, distinct, int, numberToWords, pick, shuffled, until } from "../util.ts";
+import { capitalise, distinct, int, numberToWords, pick, shuffled, until, type Deal, randomDeal } from "../util.ts";
 
 /**
  * Ordering: "Write the following numbers in order", smallest to largest.
@@ -30,9 +30,10 @@ export function ordering(level: Level, rng: Rng): OrderQuestion {
  * Sequences: fill the missing numbers in a row, or say what comes next in a
  * pattern whose steps grow (1, 2, 4, 7, …).
  */
-export function sequences(level: Level, rng: Rng): BoxesQuestion {
-  if (level === "baboon" && rng() < 0.35) return nextTwo(rng, true);
-  if (level === "capybara" && rng() < 0.25) return nextTwo(rng, false);
+export function sequences(level: Level, rng: Rng, deal: Deal = randomDeal(rng)): BoxesQuestion {
+  // Baboon: a third "what comes next" with growing steps; Capybara: a quarter, with steady steps.
+  if (level === "baboon" && deal("kind", ["next", "fill", "fill"]) === "next") return nextTwo(rng, true);
+  if (level === "capybara" && deal("kind", ["next", "fill", "fill", "fill"]) === "next") return nextTwo(rng, false);
 
   const { steps, length, blanks, max } = {
     buffalo: { steps: [1, 2, 10], length: 5, blanks: 1, max: 50 },
@@ -75,7 +76,7 @@ function nextTwo(rng: Rng, hard: boolean): BoxesQuestion {
 }
 
 /** Numbers in words: "Write these words in numbers". */
-export function numberWords(level: Level, rng: Rng): NumberQuestion {
+export function numberWords(level: Level, rng: Rng, deal: Deal = randomDeal(rng)): NumberQuestion {
   let n: number;
   switch (level) {
     case "buffalo":
@@ -88,7 +89,7 @@ export function numberWords(level: Level, rng: Rng): NumberQuestion {
       // The tricky ones: a zero in the tens (706), a zero in the ones (150), and the rest.
       const h = int(rng, 1, 9) * 100;
       // A mix of two-digit numbers (sixty-eight) and hundreds with a zero in them.
-      const form = pick(rng, ["zero-tens", "zero-ones", "full", "two-digit", "two-digit"] as const);
+      const form = deal("form", ["zero-tens", "zero-ones", "full", "two-digit", "two-digit"] as const);
       n =
         form === "zero-tens" ? h + int(rng, 1, 9)
         : form === "zero-ones" ? h + int(rng, 1, 9) * 10
@@ -107,9 +108,9 @@ export function numberWords(level: Level, rng: Rng): NumberQuestion {
 }
 
 /** Odd and even: "Draw a circle around each even number." */
-export function oddEven(level: Level, rng: Rng): SelectQuestion {
+export function oddEven(level: Level, rng: Rng, deal: Deal = randomDeal(rng)): SelectQuestion {
   const max = { buffalo: 20, capybara: 50, baboon: 100 }[level];
-  const want = level === "buffalo" || rng() < 0.6 ? "even" : "odd";
+  const want = level === "buffalo" ? "even" : deal("want", ["even", "even", "even", "odd", "odd"] as const);
   const items = until(
     rng,
     (r) => distinct(r, 6, (q) => int(q, 1, max)),
@@ -129,8 +130,8 @@ export function oddEven(level: Level, rng: Rng): SelectQuestion {
 }
 
 /** Number bonds: "Which two numbers make 1000?" — exactly one pair does. */
-export function numberBonds(level: Level, rng: Rng): SelectQuestion {
-  const { target, unit } = pick(rng, {
+export function numberBonds(level: Level, rng: Rng, deal: Deal = randomDeal(rng)): SelectQuestion {
+  const { target, unit } = deal("target", {
     buffalo: [{ target: 10, unit: 1 }],
     capybara: [{ target: 20, unit: 1 }, { target: 100, unit: 10 }],
     baboon: [{ target: 100, unit: 5 }, { target: 1000, unit: 50 }, { target: 1000, unit: 100 }],

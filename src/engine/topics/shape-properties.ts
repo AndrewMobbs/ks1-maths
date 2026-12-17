@@ -1,5 +1,5 @@
 import type { ChoiceQuestion, Level, NumberQuestion, Rng, Shape2D, Shape3D } from "../types.ts";
-import { pick, shuffled } from "../util.ts";
+import { pick, shuffled, type Deal, randomDeal } from "../util.ts";
 
 /**
  * Properties of shape, from the Year 1 and 2 curriculum: name 2D and 3D shapes, count sides and
@@ -70,8 +70,8 @@ const number = (prompt: string, answer: number, extra: Partial<NumberQuestion> =
   ...extra,
 });
 
-export function shapeProperties(level: Level, rng: Rng): NumberQuestion | ChoiceQuestion {
-  const form = pick(rng, {
+export function shapeProperties(level: Level, rng: Rng, deal: Deal = randomDeal(rng)): NumberQuestion | ChoiceQuestion {
+  const form = deal("form", {
     buffalo: ["name2d", "name2d", "name3d", "name3d", "sides"],
     capybara: ["name2d", "name3d", "sides", "corners", "faces", "symmetry"],
     baboon: ["name2d", "name3d", "sides", "faces", "edges", "vertices", "symmetry", "face-shape"],

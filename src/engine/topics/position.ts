@@ -1,5 +1,5 @@
 import type { ChoiceQuestion, Level, Rng } from "../types.ts";
-import { int, pick, shuffled } from "../util.ts";
+import { int, pick, shuffled, type Deal, randomDeal } from "../util.ts";
 
 /**
  * Position and direction, from the Year 1 and 2 curriculum: quarter, half and three-quarter turns
@@ -55,8 +55,8 @@ const choice = (prompt: string, answer: string, options: string[], extra: Partia
   ...extra,
 });
 
-export function position(level: Level, rng: Rng): ChoiceQuestion {
-  const form = pick(rng, {
+export function position(level: Level, rng: Rng, deal: Deal = randomDeal(rng)): ChoiceQuestion {
+  const form = deal("form", {
     buffalo: ["turn", "grid", "grid", "pattern"],
     capybara: ["turn", "turn", "grid", "pattern"],
     baboon: ["turn", "which-turn", "grid", "grid", "pattern"],

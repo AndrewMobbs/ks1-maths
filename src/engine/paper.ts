@@ -10,7 +10,7 @@ import { tallies } from "./topics/tallies.ts";
 import { measuring } from "./topics/measures-curriculum.ts";
 import { shapeProperties } from "./topics/shape-properties.ts";
 import { position } from "./topics/position.ts";
-import { shuffled } from "./util.ts";
+import { Dealer, shuffled, type Deal } from "./util.ts";
 import { answerText } from "./grade.ts";
 import { EXAM_LENGTH, TOPIC_ROUND_LENGTH, type Level, type Mode, type Question, type Rng, type TopicId } from "./types.ts";
 
@@ -22,7 +22,7 @@ export interface Topic {
    * asked, one per animal, so a tile never promises Buffalo a Baboon question.
    */
   blurb: string | Record<Level, string>;
-  make: (level: Level, rng: Rng) => Question;
+  make: (level: Level, rng: Rng, deal?: Deal) => Question;
 }
 
 /**
@@ -80,22 +80,38 @@ export function sameness(q: Question): string {
   return `${q.topic}|${q.prompt}|${sum}|${answerText(q)}|${picture}|${shape}`;
 }
 
-function fresh(make: () => Question, seen: Set<string>): Question {
-  let q = make();
-  for (let i = 0; i < 200 && seen.has(sameness(q)); i++) q = make();
+/**
+ * A question not already in the round. A repeat is thrown away and what it drew from the dealer
+ * goes back, so the retry asks the same kind of question with new numbers. If that kind has run
+ * out of new questions, later retries let the dealer move on to the next kind.
+ */
+function fresh(make: (deal: Deal) => Question, seen: Set<string>, dealer: Dealer, watch?: Watch): Question {
+  let q = make(dealer.deal);
+  for (let i = 0; i < 200 && seen.has(sameness(q)); i++) {
+    if (i < 50) dealer.rollback();
+    else dealer.commit();
+    q = make(dealer.deal);
+  }
   seen.add(sameness(q));
+  for (const { key, value, options } of dealer.commit()) watch?.(q.topic, key, value, options);
   return q;
 }
+
+/** For tests: told each choice a kept question was dealt. */
+export type Watch = (topic: TopicId, key: string, value: unknown, options: readonly unknown[]) => void;
 
 /**
  * A round: a set of questions of one topic (8, 10 or 12 by level), or the twenty-question practice paper. The paper
  * runs topic by topic, in the order of TOPICS, as a printed paper would.
  */
-export function buildRound(mode: Mode, level: Level, rng: Rng): Question[] {
+export function buildRound(mode: Mode, level: Level, rng: Rng, watch?: Watch): Question[] {
   const seen = new Set<string>();
+  // One dealer per topic, so each topic's kinds of question come round in turn.
+  const dealers = new Map<TopicId, Dealer>();
+  const dealer = (id: TopicId): Dealer => dealers.get(id) ?? dealers.set(id, new Dealer(rng)).get(id)!;
   if (mode.kind === "topic") {
     const t = topic(mode.topic);
-    return Array.from({ length: TOPIC_ROUND_LENGTH[level] }, () => fresh(() => t.make(level, rng), seen));
+    return Array.from({ length: TOPIC_ROUND_LENGTH[level] }, () => fresh((deal) => t.make(level, rng, deal), seen, dealer(t.id), watch));
   }
   const core = TOPICS.map((t) => t.id).filter((id) => !EXAM_ROTATING.includes(id));
   const rotating = shuffled(rng, EXAM_ROTATING).slice(0, EXAM_ROTATING_COUNT);
@@ -105,5 +121,5 @@ export function buildRound(mode: Mode, level: Level, rng: Rng): Question[] {
   // Shuffle first so equal topics land in a random order, then sort by paper position.
   return shuffled(rng, ids)
     .sort((a, b) => order(a) - order(b))
-    .map((id) => fresh(() => topic(id).make(level, rng), seen));
+    .map((id) => fresh((deal) => topic(id).make(level, rng, deal), seen, dealer(id), watch));
 }

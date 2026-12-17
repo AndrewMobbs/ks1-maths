@@ -350,3 +350,40 @@ describe("splash blurbs", () => {
     expect(blurbFor(topic("number-words"), "buffalo")).not.toMatch(/hundred/);
   });
 });
+
+describe("a round mixes its kinds of question", () => {
+  const SEEDS = 60;
+  // In a round, each choice (the kind of question, the times table, the fraction…) is dealt from a
+  // shuffled deck: an option listed m times out of n comes up m × (draws ÷ n) times, give or take
+  // one deck. Picking at random each time could leave one out of a whole round.
+  it.each(TOPICS.flatMap((t) => LEVELS.map((l) => [t.id, l] as const)))("%s for %s", (id, level) => {
+    for (let seed = 0; seed < SEEDS; seed++) {
+      const draws = new Map<string, { options: readonly unknown[]; values: string[] }>();
+      buildRound({ kind: "topic", topic: id }, level, rngFromSeed(seed), (_t, key, value, options) => {
+        const k = `${key} ${JSON.stringify(options)}`;
+        const d = draws.get(k) ?? { options, values: [] };
+        d.values.push(JSON.stringify(value));
+        draws.set(k, d);
+      });
+      for (const [k, { options, values }] of draws) {
+        const n = options.length;
+        for (const v of new Set(options.map((o) => JSON.stringify(o)))) {
+          const m = options.filter((o) => JSON.stringify(o) === v).length;
+          const got = values.filter((x) => x === v).length;
+          const lo = m * Math.floor(values.length / n) - m;
+          const hi = m * Math.ceil(values.length / n) + m;
+          expect(got, `seed ${seed}, ${k}: ${v} came up ${got} times in ${values.length}`).toBeGreaterThanOrEqual(lo);
+          expect(got, `seed ${seed}, ${k}: ${v} came up ${got} times in ${values.length}`).toBeLessThanOrEqual(hi);
+        }
+      }
+    }
+  });
+
+  it("every Baboon measuring round asks which unit to use", () => {
+    for (let seed = 0; seed < 300; seed++) {
+      const round = buildRound({ kind: "topic", topic: "measures" }, "baboon", rngFromSeed(seed));
+      expect(round.filter((q) => q.prompt.startsWith("Which unit")).length, `seed ${seed}`).toBeGreaterThanOrEqual(2);
+      expect(round.filter((q) => q.figure?.kind === "ruler").length, `seed ${seed}`).toBeLessThanOrEqual(4);
+    }
+  });
+});

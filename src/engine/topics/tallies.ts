@@ -1,5 +1,5 @@
 import type { Level, NumberQuestion, Rng, TallyQuestion } from "../types.ts";
-import { int, pick, shuffled, until } from "../util.ts";
+import { int, pick, shuffled, until, type Deal, randomDeal } from "../util.ts";
 import { SETS } from "./graphs.ts";
 
 /**
@@ -8,9 +8,9 @@ import { SETS } from "./graphs.ts";
  */
 const lower = (s: string): string => s.toLowerCase();
 
-export function tallies(level: Level, rng: Rng): NumberQuestion | TallyQuestion {
+export function tallies(level: Level, rng: Rng, deal: Deal = randomDeal(rng)): NumberQuestion | TallyQuestion {
   const max = { buffalo: 10, capybara: 15, baboon: 25 }[level];
-  const form = pick(rng, {
+  const form = deal("form", {
     buffalo: ["single", "single", "chart", "make", "make"],
     capybara: ["single", "chart", "chart", "more", "make", "make"],
     baboon: ["chart", "more", "total", "make", "make", "count-make"],

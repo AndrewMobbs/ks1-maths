@@ -1,5 +1,5 @@
 import type { GraphDrawQuestion, Level, NumberQuestion, Rng } from "../types.ts";
-import { int, pick, shuffled, until } from "../util.ts";
+import { int, pick, shuffled, until, type Deal, randomDeal } from "../util.ts";
 
 /**
  * Block graphs: read a block graph of animals, and draw one.
@@ -37,13 +37,14 @@ export const SETS: { name: string; icon: string }[][] = [
 
 const lower = (s: string): string => s.toLowerCase();
 
-export function graphs(level: Level, rng: Rng): NumberQuestion | GraphDrawQuestion {
+export function graphs(level: Level, rng: Rng, deal: Deal = randomDeal(rng)): NumberQuestion | GraphDrawQuestion {
   const set = pick(rng, SETS);
   const categories = set.map((c) => c.name);
   const icons = set.map((c) => c.icon);
   const max = level === "buffalo" ? 5 : 6;
 
-  if (rng() < 0.3) {
+  // About a third of the time, draw the graph; otherwise read one.
+  if (deal("kind", ["draw", "read", "read"]) === "draw") {
     const counts = until(rng, (r) => set.map(() => int(r, 0, 5)), (cs) => cs.some((c) => c > 0));
     return {
       topic: "graphs",

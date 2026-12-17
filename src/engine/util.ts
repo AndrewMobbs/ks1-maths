@@ -77,3 +77,56 @@ export function money(pence: number): string {
 
 /** The minus sign a test paper prints, not a hyphen. */
 export const MINUS = "−";
+
+/**
+ * How a generator chooses what kind of question to ask: `deal("form", ["ruler", "gauge", "unit"])`.
+ * On its own a question picks at random. In a round, buildRound deals from a shuffled deck per
+ * choice, so a round of twelve sees every kind in its share instead of, by bad luck, none of one.
+ */
+export type Deal = <T>(key: string, options: readonly T[]) => T;
+
+/** The deal for a lone question: just a random pick. */
+export const randomDeal =
+  (rng: Rng): Deal =>
+  (_key, options) =>
+    pick(rng, options);
+
+/**
+ * Deals each choice from a deck: a shuffled copy of its options, refilled when it runs out. What a
+ * rejected question drew goes back on top with `rollback`, so the retry asks the same kind again.
+ */
+export class Dealer {
+  private decks = new Map<string, unknown[]>();
+  private drawn: { deck: string; key: string; value: unknown; options: readonly unknown[] }[] = [];
+
+  private rng: Rng;
+
+  constructor(rng: Rng) {
+    this.rng = rng;
+  }
+
+  deal: Deal = <T>(key: string, options: readonly T[]): T => {
+    const k = `${key}\u0000${JSON.stringify(options)}`;
+    let deck = this.decks.get(k);
+    if (!deck || deck.length === 0) {
+      deck = shuffled(this.rng, options);
+      this.decks.set(k, deck);
+    }
+    const value = deck.shift() as T;
+    this.drawn.push({ deck: k, key, value, options });
+    return value;
+  };
+
+  /** The question was kept: what it drew is gone from the decks. Returns what it drew. */
+  commit(): { key: string; value: unknown; options: readonly unknown[] }[] {
+    const drawn = this.drawn;
+    this.drawn = [];
+    return drawn;
+  }
+
+  /** The question was thrown away: put what it drew back on top, in order. */
+  rollback(): void {
+    for (const { deck, value } of this.drawn.reverse()) this.decks.get(deck)!.unshift(value);
+    this.drawn = [];
+  }
+}

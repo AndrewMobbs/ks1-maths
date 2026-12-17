@@ -1,5 +1,5 @@
 import type { ChoiceQuestion, Level, NumberQuestion, Rng } from "../types.ts";
-import { int, pick } from "../util.ts";
+import { int, pick, type Deal, randomDeal } from "../util.ts";
 
 /**
  * Place value, from the Year 1 and 2 curriculum: tens and
@@ -33,9 +33,9 @@ const twoDigit = (rng: Rng, lo = 11, hi = 99): number => {
 
 const symbol = (a: number, b: number): string => (a < b ? "<" : a > b ? ">" : "=");
 
-export function placeValue(level: Level, rng: Rng): NumberQuestion | ChoiceQuestion {
+export function placeValue(level: Level, rng: Rng, deal: Deal = randomDeal(rng)): NumberQuestion | ChoiceQuestion {
   const max = level === "buffalo" ? 50 : 99;
-  switch (pick(rng, FORMS[level])) {
+  switch (deal("form", FORMS[level])) {
     case "worth": {
       // What is the 4 in 47 worth? Baboon now and then asks about a hundreds number.
       if (level === "baboon" && rng() < 0.25) {

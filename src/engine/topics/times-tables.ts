@@ -1,5 +1,5 @@
 import type { Level, NumberQuestion, Rng } from "../types.ts";
-import { int, pick } from "../util.ts";
+import { int, pick, type Deal, randomDeal } from "../util.ts";
 
 /**
  * Multiplication and division, from the Year 2 curriculum: the 2, 5 and 10 times tables, dividing by them, arrays, doubling and halving. Baboon
@@ -22,12 +22,12 @@ const q = (prompt: string, answer: number, before?: string, after?: string): Num
   answer,
 });
 
-export function timesTables(level: Level, rng: Rng): NumberQuestion {
+export function timesTables(level: Level, rng: Rng, deal: Deal = randomDeal(rng)): NumberQuestion {
   const table = (): number =>
-    level === "buffalo" ? pick(rng, [2, 10]) : level === "capybara" ? pick(rng, [2, 5, 10]) : pick(rng, [2, 5, 10, 2, 5, 10, 3]);
+    deal("table", level === "buffalo" ? [2, 10] : level === "capybara" ? [2, 5, 10] : [2, 5, 10, 2, 5, 10, 3]);
   const upTo = { buffalo: 5, capybara: 10, baboon: 12 }[level];
 
-  switch (pick(rng, FORMS[level])) {
+  switch (deal("form", FORMS[level])) {
     case "times": {
       const t = table();
       const n = int(rng, 1, upTo);

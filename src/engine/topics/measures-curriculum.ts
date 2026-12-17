@@ -1,5 +1,5 @@
 import type { ChoiceQuestion, Instrument, Level, NumberQuestion, Rng } from "../types.ts";
-import { int, pick, shuffled } from "../util.ts";
+import { int, pick, shuffled, type Deal, randomDeal } from "../util.ts";
 
 /**
  * Measuring, from the Year 1 and 2 curriculum: read a ruler in centimetres, a measuring jug, a
@@ -68,8 +68,8 @@ const WORD: Record<Instrument, string> = {
   thermometer: "What temperature does the thermometer show?",
 };
 
-export function measuring(level: Level, rng: Rng): NumberQuestion | ChoiceQuestion {
-  const form = pick(rng, {
+export function measuring(level: Level, rng: Rng, deal: Deal = randomDeal(rng)): NumberQuestion | ChoiceQuestion {
+  const form = deal("form", {
     buffalo: ["ruler", "ruler", "gauge", "gauge", "compare"],
     capybara: ["ruler", "gauge", "gauge", "unit", "compare"],
     baboon: ["ruler", "ruler", "gauge", "gauge", "gauge", "unit"],
@@ -93,7 +93,7 @@ export function measuring(level: Level, rng: Rng): NumberQuestion | ChoiceQuesti
   }
 
   if (form === "gauge") {
-    const g = pick(rng, GAUGES[level]);
+    const g = deal("gauge", GAUGES[level]);
     // Buffalo reads numbered marks; higher levels read the unnumbered marks between them.
     const steps = g.max / g.step;
     let value = int(rng, 1, steps - 1) * g.step;
@@ -109,7 +109,7 @@ export function measuring(level: Level, rng: Rng): NumberQuestion | ChoiceQuesti
   }
 
   if (form === "unit") {
-    const { what, unit } = pick(rng, UNIT_QUESTIONS);
+    const { what, unit } = deal("unit", UNIT_QUESTIONS);
     const options = shuffled(rng, [unit, ...shuffled(rng, UNITS.filter((u) => u !== unit)).slice(0, 3)]);
     return { topic: "measures", kind: "choice", prompt: `Which unit would you use to measure ${what}?`, options, answer: unit };
   }
