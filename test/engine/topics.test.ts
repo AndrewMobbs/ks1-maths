@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { answerText, grade, responseText } from "../../src/engine/grade.ts";
-import { EXAM_ROTATING, TOPICS, buildRound, sameness, topic } from "../../src/engine/paper.ts";
+import { EXAM_ROTATING, TOPICS, blurbFor, buildRound, sameness, topic } from "../../src/engine/paper.ts";
 import { rngFromSeed } from "../../src/engine/rng.ts";
 import { solve } from "../../src/engine/solve.ts";
 import { fewestCoins } from "../../src/engine/topics/measures.ts";
@@ -330,5 +330,23 @@ describe("choosing a unit", () => {
       }
     expect(seen).toContain("Which unit would you use to measure how much water a bath holds?");
     expect([...seen].some((p) => p.includes("the water in a bath"))).toBe(false);
+  });
+});
+
+describe("splash blurbs", () => {
+  it.each(LEVELS)("the %s number bonds tile names exactly the totals it asks for", (level) => {
+    const totals = new Set<number>();
+    for (let seed = 0; seed < 400; seed++) {
+      const q = topic("number-bonds").make(level, rngFromSeed(seed));
+      totals.add(Number(/make (\d+)/.exec(q.prompt)![1]));
+    }
+    const named = new Set((blurbFor(topic("number-bonds"), level).match(/\d+/g) ?? []).map(Number));
+    expect(named).toEqual(totals);
+  });
+
+  it("Buffalo's tiles promise nothing Buffalo does not get", () => {
+    expect(blurbFor(topic("fractions"), "buffalo")).not.toMatch(/third/);
+    expect(blurbFor(topic("times-tables"), "buffalo")).not.toMatch(/5/);
+    expect(blurbFor(topic("number-words"), "buffalo")).not.toMatch(/hundred/);
   });
 });

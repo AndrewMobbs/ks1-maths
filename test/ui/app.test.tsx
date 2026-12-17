@@ -339,3 +339,14 @@ describe("pictures", () => {
     expect(seen.size).toBe(6);
   });
 });
+
+describe("splash blurbs", () => {
+  it("follow the chosen animal", () => {
+    const { container } = render(<App seed={SEED} />);
+    const bonds = () => $(container, '[data-mode="number-bonds"] .mode__blurb').textContent;
+    click(container, '[data-level="buffalo"]');
+    expect(bonds()).toBe("pairs that make 10");
+    click(container, '[data-level="baboon"]');
+    expect(bonds()).toBe("pairs that make 100 or 1000");
+  });
+});

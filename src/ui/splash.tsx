@@ -1,4 +1,4 @@
-import { TOPICS } from "../engine/paper.ts";
+import { blurbFor, TOPICS } from "../engine/paper.ts";
 import { EXAM_LENGTH, LEVELS, TOPIC_ROUND_LENGTH, type Level, type Mode } from "../engine/types.ts";
 import { Avatar } from "./avatar.tsx";
 import { bestFor, type Progress } from "./progress-store.ts";
@@ -78,8 +78,8 @@ export function Splash({
       </div>
 
       <div class="splash__modes">
-        {tile({ kind: "exam" }, " mode--exam", "Practice paper", `${EXAM_LENGTH} questions of every kind`)}
-        {TOPICS.map((t) => tile({ kind: "topic", topic: t.id }, "", t.name, t.blurb))}
+        {tile({ kind: "exam" }, " mode--exam", "Practice paper", `${EXAM_LENGTH} questions, a mix of every kind`)}
+        {TOPICS.map((t) => tile({ kind: "topic", topic: t.id }, "", t.name, blurbFor(t, level)))}
       </div>
       <p class="splash__foot">
         Each kind on its own is {TOPIC_ROUND_LENGTH[level]} questions for {LEVEL_INFO[level].name}.

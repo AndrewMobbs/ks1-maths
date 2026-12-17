@@ -17,8 +17,11 @@ import { EXAM_LENGTH, TOPIC_ROUND_LENGTH, type Level, type Mode, type Question, 
 export interface Topic {
   id: TopicId;
   name: string;
-  /** One line for the grown-up choosing, e.g. "16 + 7, 72 − 37". */
-  blurb: string;
+  /**
+   * One line for the grown-up choosing, e.g. "16 + 7, 42 − 7". Where the level changes what is
+   * asked, one per animal, so a tile never promises Buffalo a Baboon question.
+   */
+  blurb: string | Record<Level, string>;
   make: (level: Level, rng: Rng) => Question;
 }
 
@@ -30,13 +33,13 @@ export const TOPICS: readonly Topic[] = [
   { id: "ordering", name: "Ordering numbers", blurb: "smallest to largest", make: ordering },
   { id: "place-value", name: "Place value", blurb: "tens and ones, < > =", make: placeValue },
   { id: "sequences", name: "Number sequences", blurb: "missing and next numbers", make: sequences },
-  { id: "arithmetic", name: "Adding and taking away", blurb: "48 + 65, 14 − ? = 6", make: arithmetic },
+  { id: "arithmetic", name: "Adding and taking away", blurb: { buffalo: "8 + 5, 3 + ? = 8", capybara: "16 + 7, 42 − 7", baboon: "48 + 65, 72 − 37" }, make: arithmetic },
   { id: "word-problems", name: "Word problems", blurb: "stories with sums", make: wordProblems },
-  { id: "times-tables", name: "Times tables", blurb: "2, 5 and 10 × and ÷", make: timesTables },
-  { id: "number-words", name: "Numbers in words", blurb: "seven hundred and six", make: numberWords },
-  { id: "odd-even", name: "Odd and even", blurb: "circle the even numbers", make: oddEven },
-  { id: "number-bonds", name: "Number bonds", blurb: "which two make 1000?", make: numberBonds },
-  { id: "fractions", name: "Fractions", blurb: "halves, quarters, thirds", make: fractions },
+  { id: "times-tables", name: "Times tables", blurb: { buffalo: "2s and 10s, double, half", capybara: "2, 5 and 10 × and ÷", baboon: "2, 3, 5 and 10 × and ÷" }, make: timesTables },
+  { id: "number-words", name: "Numbers in words", blurb: { buffalo: "fourteen", capybara: "sixty-eight", baboon: "seven hundred and six" }, make: numberWords },
+  { id: "odd-even", name: "Odd and even", blurb: { buffalo: "circle the even numbers", capybara: "circle the odd or even", baboon: "circle the odd or even" }, make: oddEven },
+  { id: "number-bonds", name: "Number bonds", blurb: { buffalo: "pairs that make 10", capybara: "pairs that make 20 or 100", baboon: "pairs that make 100 or 1000" }, make: numberBonds },
+  { id: "fractions", name: "Fractions", blurb: { buffalo: "halves and quarters", capybara: "halves, thirds, quarters", baboon: "halves, thirds, quarters, ²⁄₄" }, make: fractions },
   { id: "money", name: "Money", blurb: "pay with coins", make: moneyQuestion },
   { id: "shapes", name: "Counting cubes", blurb: "cuboids", make: shapes },
   { id: "shape-properties", name: "2D and 3D shapes", blurb: "names, sides, faces", make: shapeProperties },
@@ -48,6 +51,9 @@ export const TOPICS: readonly Topic[] = [
 ];
 
 export const topic = (id: TopicId): Topic => TOPICS.find((t) => t.id === id)!;
+
+/** A topic's one-line description for the chosen animal. */
+export const blurbFor = (t: Topic, level: Level): string => (typeof t.blurb === "string" ? t.blurb : t.blurb[level]);
 
 /**
  * The practice paper: one question of each of the fourteen core topics, two of the four shape,
