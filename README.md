@@ -13,6 +13,13 @@ python3 tools/serve.py          # prints http://<this machine>:8380/ for the tab
 
 `dist/index.html` also works opened straight from disk.
 
+Or in a container (the image is just the built file and BusyBox's web server):
+
+```bash
+podman build -t ks1-maths .
+podman run --rm -p 8380:8380 ks1-maths
+```
+
 1. **Pick an animal** — that is the difficulty:
    - **Buffalo** (easy): numbers to 20, o'clock and half past, two coins.
    - **Capybara** (medium): two-digit numbers, crossing tens, quarter past.
