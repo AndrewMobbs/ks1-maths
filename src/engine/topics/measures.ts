@@ -8,6 +8,7 @@ import type {
   Rng,
 } from "../types.ts";
 import { int, money, pick, until, type Deal, randomDeal } from "../util.ts";
+import { SHOP } from "./things.ts";
 
 /** UK coins, in pence. */
 export const COINS = [1, 2, 5, 10, 20, 50, 100, 200] as const;
@@ -25,7 +26,6 @@ export function fewestCoins(pence: number): number[] {
   return out;
 }
 
-const THINGS = ["a pencil", "a rubber", "a ruler", "a sticker", "an apple", "a comic", "a toy car", "a yo-yo", "a notebook", "a badge"];
 const COUNT_WORD = ["", "one", "two", "three", "four", "five"];
 
 /**
@@ -46,11 +46,13 @@ export function moneyQuestion(level: Level, rng: Rng): CoinsQuestion {
     (r) => Array.from({ length: count }, () => pick(r, coins)).reduce((a, b) => a + b, 0),
     (t) => t <= max && fewestCoins(t).length === count,
   );
-  const thing = pick(rng, THINGS);
+  const { name, icon } = pick(rng, SHOP);
   return {
     topic: "money",
     kind: "coins",
-    prompt: `${thing.charAt(0).toUpperCase()}${thing.slice(1)} costs ${money(target)}. Which ${COUNT_WORD[count]} coins would you use to pay for it exactly?`,
+    prompt: `${name.charAt(0).toUpperCase()}${name.slice(1)} costs ${money(target)}. Which ${COUNT_WORD[count]} coins would you use to pay for it exactly?`,
+    // The thing and its price tag; the coins are the answer, so none are drawn.
+    scene: { items: [{ icon, tag: money(target) }] },
     target,
     count,
     example: fewestCoins(target),

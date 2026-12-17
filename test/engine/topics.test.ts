@@ -387,3 +387,33 @@ describe("a round mixes its kinds of question", () => {
     }
   });
 });
+
+describe("story pictures", () => {
+  // Pictures of money, or of more than one thing, would give part of the sum away.
+  const GIVEAWAYS = ["🪙", "💰", "💷", "💵", "💶", "🧦", "🛍️", "🍒", "📚", "👭", "👬", "👫"];
+
+  it.each(LEVELS.flatMap((l) => (["money", "word-problems"] as const).map((t) => [t, l] as const)))("%s for %s: one of each thing, no coins, no new numbers", (id, level) => {
+    for (let seed = 0; seed < 400; seed++) {
+      const q = topic(id).make(level, rngFromSeed(seed));
+      expect(q.scene, q.prompt).toBeDefined();
+      const icons = q.scene!.items.map((i) => i.icon);
+      expect(icons.length).toBeGreaterThan(0);
+      expect(icons.length).toBeLessThanOrEqual(3);
+      for (const g of GIVEAWAYS) expect(icons, q.prompt).not.toContain(g);
+      // A girl and a boy may both appear; nothing else twice.
+      const things = icons.filter((i) => !["👧", "👦"].includes(i));
+      expect(new Set(things).size, q.prompt).toBe(things.length);
+      // A price tag only ever repeats a price from the question.
+      for (const item of q.scene!.items) if (item.tag) expect(q.prompt, item.tag).toContain(item.tag);
+    }
+  });
+
+  it("the change story shows the price, not the coin paid with", () => {
+    for (let seed = 0; seed < 400; seed++) {
+      const q = topic("word-problems").make("baboon", rngFromSeed(seed));
+      if (!q.prompt.includes("change")) continue;
+      const coin = /pays with a (\S+) coin/.exec(q.prompt)![1]!;
+      expect(q.scene!.items.map((i) => i.tag ?? "")).not.toContain(coin);
+    }
+  });
+});

@@ -75,6 +75,23 @@ interface Base {
   /** The instruction, as it would be printed on a test paper. */
   prompt: string;
   figure?: Figure;
+  /** A picture of the story, to look at but not to count. */
+  scene?: Scene;
+}
+
+/**
+ * What a story is about, drawn above the answer: one of each thing, never as many as the story
+ * says, and never the coin being paid with, so the picture gives nothing away.
+ */
+export interface Scene {
+  items: SceneItem[];
+}
+export interface SceneItem {
+  icon: string;
+  /** A price tag, shown only when the price is in the question. */
+  tag?: string;
+  /** Colour swatches, for "red, yellow and blue …". */
+  colours?: string[];
 }
 
 /** One number typed into one box, with text either side: `14 − [  ] = 6`. */

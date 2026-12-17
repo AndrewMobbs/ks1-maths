@@ -350,3 +350,11 @@ describe("splash blurbs", () => {
     expect(bonds()).toBe("pairs that make 100 or 1000");
   });
 });
+
+describe("story pictures", () => {
+  it("a money question shows the thing with its price tag", () => {
+    const { container, q } = first({ kind: "topic", topic: "money" }, "baboon", "coins");
+    expect(container.querySelector('[data-testid="scene"]')).not.toBeNull();
+    expect($(container, '[data-testid="scene-tag"]').textContent).toBe(q.scene!.items[0]!.tag);
+  });
+});

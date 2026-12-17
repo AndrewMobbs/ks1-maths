@@ -1,4 +1,4 @@
-import type { Instrument, Shape2D, Shape3D } from "../engine/types.ts";
+import type { Instrument, Scene, Shape2D, Shape3D } from "../engine/types.ts";
 
 /**
  * Drawings for the shape, measures, data and position questions. Everything is SVG, black on
@@ -440,6 +440,35 @@ export function Pattern({ items }: { items: string[] }) {
         <span class="pattern__item">{c}</span>
       ))}
       <span class="pattern__item pattern__next">?</span>
+    </div>
+  );
+}
+
+/**
+ * The picture of a story: one of each thing it is about, a price tag where the question gives the
+ * price, and colour swatches for "red, yellow and blue …". Decoration only — nothing in it is to be
+ * counted, so it is hidden from screen readers and the question reads the same without it.
+ */
+export function SceneView({ scene }: { scene: Scene }) {
+  return (
+    <div class="scene" data-testid="scene" aria-hidden="true">
+      {scene.items.map((item) => (
+        <span class="scene__item" data-testid="scene-item">
+          <span class="scene__icon">{item.icon}</span>
+          {item.tag && (
+            <span class="scene__tag" data-testid="scene-tag">
+              {item.tag}
+            </span>
+          )}
+          {item.colours && (
+            <span class="scene__colours">
+              {item.colours.map((c) => (
+                <span class="scene__swatch" style={{ background: c }} />
+              ))}
+            </span>
+          )}
+        </span>
+      ))}
     </div>
   );
 }

@@ -5,6 +5,7 @@ import { AnswerInput, NumberPad, usesPad, type Key, type KeyBus } from "./answer
 import { Avatar } from "./avatar.tsx";
 import type { AvatarHandle } from "./avatar-runtime.ts";
 import { Clock } from "./clock.tsx";
+import { SceneView } from "./figures2.tsx";
 
 /** How long the card waits after a right answer: the animal's 1550ms gesture, and a breath. */
 export const BEAT_RIGHT_MS = 1700;
@@ -110,6 +111,7 @@ export function Play({
           <p class="card__prompt" data-testid="prompt">
             <span class="card__number">{index + 1}.</span> {question.prompt}
           </p>
+          {question.scene && <SceneView scene={question.scene} />}
           <div class={`card__answer${locked ? " card__answer--locked" : ""}`}>
             <AnswerInput key={index} question={question} locked={locked} onChange={setDraft} keys={keys} />
           </div>
