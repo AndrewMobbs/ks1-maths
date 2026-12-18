@@ -6,11 +6,12 @@ import { Avatar } from "./avatar.tsx";
 import type { AvatarHandle } from "./avatar-runtime.ts";
 import { Clock } from "./clock.tsx";
 import { SceneView } from "./figures2.tsx";
+import { Fireworks, FIREWORKS_MS } from "./fireworks.tsx";
 
 /** How long the card waits after a right answer: the animal's 1550ms gesture, and a breath. */
 export const BEAT_RIGHT_MS = 1700;
 
-type Phase = "asking" | "right" | "wrong";
+type Phase = "asking" | "right" | "wrong" | "full-marks";
 
 /**
  * One round, one question at a time. The animal for the chosen level sits beside the answer
@@ -57,10 +58,12 @@ export function Play({
     const right = grade(question, draft);
     if (right) avatar.current?.correct();
     else avatar.current?.incorrect();
-    setPhase(right ? "right" : "wrong");
+    // The last answer right, and every one before it: fireworks before the results.
+    const fullMarks = right && index === questions.length - 1 && questions.every((q, i) => i >= index || grade(q, said[i]!));
+    setPhase(fullMarks ? "full-marks" : right ? "right" : "wrong");
     if (right) {
       const response = draft;
-      timer.current = setTimeout(() => advance(response), BEAT_RIGHT_MS);
+      timer.current = setTimeout(() => advance(response), fullMarks ? FIREWORKS_MS : BEAT_RIGHT_MS);
     }
   };
 
@@ -143,16 +146,17 @@ export function Play({
           ) : (
             <button
               type="button"
-              class={`button button--go${phase === "right" ? " button--well-done" : ""}`}
+              class={`button button--go${phase === "right" || phase === "full-marks" ? " button--well-done" : ""}`}
               data-testid="check"
               disabled={!draft || phase !== "asking"}
               onClick={check}
             >
-              {phase === "right" ? "Well done!" : "Check"}
+              {phase === "right" || phase === "full-marks" ? "Well done!" : "Check"}
             </button>
           )}
         </aside>
       </div>
+      {phase === "full-marks" && <Fireworks />}
     </div>
   );
 }

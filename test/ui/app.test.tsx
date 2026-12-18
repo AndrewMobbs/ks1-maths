@@ -6,6 +6,7 @@ import { rngFromSeed } from "../../src/engine/rng.ts";
 import type { Mode, Question } from "../../src/engine/types.ts";
 import { App } from "../../src/ui/app.tsx";
 import { HOLD_DELAY_MS, HOLD_REPEAT_MS } from "../../src/ui/answers.tsx";
+import { FIREWORKS_MS } from "../../src/ui/fireworks.tsx";
 import { BEAT_RIGHT_MS } from "../../src/ui/play.tsx";
 import { PROGRESS_KEY } from "../../src/ui/progress-store.ts";
 
@@ -129,6 +130,48 @@ describe("a round of sums", () => {
     expect($(tile, '[data-testid="best"]').textContent).toBe("9/10");
   });
 
+  it("full marks: fireworks and Well Done! after the last answer, then the results", () => {
+    const { container, questions } = start("buffalo", mode);
+    questions.forEach((q, i) => {
+      if (q.kind !== "number") throw new Error("kind");
+      type(container, String(q.answer));
+      click(container, '[data-testid="check"]');
+      if (i < questions.length - 1) {
+        expect(container.querySelector('[data-testid="fireworks"]')).toBeNull();
+        act(() => {
+          vi.advanceTimersByTime(BEAT_RIGHT_MS);
+        });
+      }
+    });
+    expect($(container, '[data-testid="fireworks"]').textContent).toBe("Well\u00a0Done!");
+    act(() => {
+      vi.advanceTimersByTime(BEAT_RIGHT_MS);
+    });
+    expect(container.querySelector('[data-testid="score"]')).toBeNull();
+    act(() => {
+      vi.advanceTimersByTime(FIREWORKS_MS - BEAT_RIGHT_MS);
+    });
+    expect(container.querySelector('[data-testid="fireworks"]')).toBeNull();
+    expect($(container, '[data-testid="score"]').textContent).toBe(`${questions.length} out of ${questions.length}`);
+  });
+
+  it("no fireworks when one was missed, even with the last one right", () => {
+    const { container, questions } = start("buffalo", mode);
+    questions.forEach((q, i) => {
+      if (q.kind !== "number") throw new Error("kind");
+      type(container, String(i === 0 ? q.answer + 1 : q.answer));
+      click(container, '[data-testid="check"]');
+      if (i === 0) click(container, '[data-testid="next"]');
+      else {
+        expect(container.querySelector('[data-testid="fireworks"]')).toBeNull();
+        act(() => {
+          vi.advanceTimersByTime(BEAT_RIGHT_MS);
+        });
+      }
+    });
+    expect(container.querySelector('[data-testid="score"]')).not.toBeNull();
+  });
+
   it("Stop goes back to the splash", () => {
     const { container } = start("buffalo", mode);
     click(container, '[data-testid="exit"]');
@@ -190,7 +233,7 @@ describe("round lengths", () => {
       type(container, String(q.answer));
       click(container, '[data-testid="check"]');
       act(() => {
-        vi.advanceTimersByTime(BEAT_RIGHT_MS);
+        vi.advanceTimersByTime(q === questions.at(-1) ? FIREWORKS_MS : BEAT_RIGHT_MS);
       });
     }
     expect(JSON.parse(localStorage.getItem(PROGRESS_KEY)!).scores.capybara.arithmetic).toEqual({ best: 10, of: 10, plays: 5 });
