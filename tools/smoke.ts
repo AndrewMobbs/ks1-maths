@@ -27,7 +27,9 @@ const BROWSER = process.env.BROWSER ?? "lightpanda";
 const CHROMIUM = process.env.CHROMIUM ?? "/usr/bin/chromium-headless-shell";
 const LIGHTPANDA = process.env.LIGHTPANDA ?? "lightpanda";
 const SHOTS = process.env.SHOTS;
-const VIEWPORT = { width: 1024, height: 768 };
+// VIEWPORT=1024x700 checks a smaller screen, e.g. a tablet browser with its tabs and address bar showing.
+const [vw, vh] = (process.env.VIEWPORT ?? "1024x768").split("x").map(Number) as [number, number];
+const VIEWPORT = { width: vw, height: vh };
 
 const errors: string[] = [];
 function check(what: string, ok: boolean, detail = ""): void {
@@ -187,6 +189,7 @@ async function playRound(page: Page, url: string, level: Level, mode: Mode, wron
     if (kind !== q.kind) check(`question ${i + 1} is the ${q.kind} the seed promised`, false, `got ${kind}`);
     await answer(page, q, wrong);
     if (SHOTS) await shot(page, `${tag}-${String(i + 1).padStart(2, "0")}-${q.topic}-${q.kind}`);
+    if (BROWSER === "chromium") await fits(page, `question ${i + 1} (${q.topic} ${q.kind})`);
     try {
       await until(page, "the check button", `document.querySelector('[data-testid="check"]')?.disabled === false`, 3000);
     } catch {
@@ -197,6 +200,7 @@ async function playRound(page: Page, url: string, level: Level, mode: Mode, wron
     if (wrong) {
       await until(page, "the reveal", present('[data-testid="reveal"]'));
       if (SHOTS) await shot(page, `${tag}-${String(i + 1).padStart(2, "0")}-reveal`);
+      if (BROWSER === "chromium") await fits(page, `question ${i + 1} (${q.topic} ${q.kind}) with its answer shown`);
       await click(page, '[data-testid="next"]');
     }
   }
@@ -214,6 +218,19 @@ async function playRound(page: Page, url: string, level: Level, mode: Mode, wron
     const fits = await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight);
     check("the results screen does not scroll", fits);
   }
+}
+
+/** Nothing on the play screen is cut off: the card shows all of itself and the big button is on screen. */
+async function fits(page: Page, what: string): Promise<void> {
+  const over = await page.evaluate(() => {
+    const card = document.querySelector('[data-testid="card"]') as HTMLElement | null;
+    const go = document.querySelector(".button--go") as HTMLElement | null;
+    return {
+      card: card ? card.scrollHeight - card.clientHeight : 0,
+      go: go ? Math.ceil(go.getBoundingClientRect().bottom - innerHeight) : 0,
+    };
+  });
+  check(`${what} fits ${VIEWPORT.width}x${VIEWPORT.height}`, over.card <= 1 && over.go <= 0, `card over by ${over.card}px, button over by ${over.go}px`);
 }
 
 async function shot(page: Page, name: string): Promise<void> {

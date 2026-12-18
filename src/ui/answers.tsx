@@ -364,7 +364,7 @@ function ClockReadInput({ question, locked, onChange, keys }: InputProps<ClockRe
   );
   return (
     <div class="answer answer--side">
-      <Clock h={question.h} m={question.m} size={260} />
+      <Clock h={question.h} m={question.m} size={220} />
       <div class="clock-words">
         <div class="chips chips--words">
           {question.relations.map((r) => (
