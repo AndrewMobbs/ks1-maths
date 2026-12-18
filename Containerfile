@@ -17,9 +17,11 @@ COPY avatars ./avatars
 COPY src ./src
 RUN node build.ts
 
-# --- run: serve the one file ----------------------------------------------------------------
+# --- run: serve the game, and the reactions preview page ------------------------------------
 FROM docker.io/library/busybox:stable
 COPY --from=build /app/dist/index.html /www/index.html
+# The reactions preview, for trying new animal animations on the tablet. Not linked from the game.
+COPY --from=build /app/dist/avatars.html /www/avatars.html
 USER 65534:65534
 EXPOSE 8380
 # -f: stay in the foreground; -v: log requests to stdout.

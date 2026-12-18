@@ -13,6 +13,10 @@ python3 tools/serve.py          # prints http://<this machine>:8380/ for the tab
 
 `dist/index.html` also works opened straight from disk.
 
+The build also makes `dist/avatars.html`, a page for previewing the animals' reactions while
+they are tuned (`http://<this machine>:8380/avatars.html`, from `tools/serve.py` or the
+container). It is not linked from the game.
+
 Or in a container (the image is just the built file and BusyBox's web server):
 
 ```bash

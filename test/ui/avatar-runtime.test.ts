@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AVATAR_MARKUP, AVATAR_RHYTHM } from "../../src/ui/avatar-art.ts";
-import { type AvatarHandle, startAvatar } from "../../src/ui/avatar-runtime.ts";
+import { type AvatarHandle, DELIGHT_MS, startAvatar } from "../../src/ui/avatar-runtime.ts";
 
 /**
  * The ported runtime, driven in happy-dom.
@@ -13,7 +13,7 @@ import { type AvatarHandle, startAvatar } from "../../src/ui/avatar-runtime.ts";
  * delivered file.
  */
 const STYLED =
-  "[data-blush], [data-reveal-brows], [data-happy-eyes], [data-head], [data-muzzle], [data-eye], [data-hand], [data-fruit]";
+  "[data-blush], [data-reveal-brows], [data-happy-eyes], [data-delighted-eyes], [data-head], [data-muzzle], [data-eye], [data-hand], [data-fruit], [data-sparkles], [data-sparkle], [data-ear], [id$='-character']";
 
 function mount(animal: "buffalo" | "capybara" | "baboon" = "buffalo"): { root: SVGSVGElement; handle: AvatarHandle } {
   const host = document.createElement("div");
@@ -30,7 +30,7 @@ function styled(root: Element): string[] {
 
 /** The mouths the runtime morphs: anything carrying a pleased or disappointed target. */
 function mouths(root: Element): string[] {
-  return [...root.querySelectorAll("[data-pleased], [data-disappointed]")].map((el) => el.getAttribute("d") ?? "");
+  return [...root.querySelectorAll("[data-pleased], [data-disappointed], [data-delighted]")].map((el) => el.getAttribute("d") ?? "");
 }
 
 const opacityOf = (root: Element, selector: string): number =>
@@ -63,6 +63,7 @@ describe("the runtime an answer talks to", () => {
     const { handle } = mounted();
     expect(typeof handle.correct).toBe("function");
     expect(typeof handle.incorrect).toBe("function");
+    expect(typeof handle.delighted).toBe("function");
     expect(typeof handle.stop).toBe("function");
   });
 
@@ -139,5 +140,65 @@ describe("the runtime an answer talks to", () => {
     expect(character.getAnimations(), "the breath is what says the animal is alive").toHaveLength(1);
     handle.stop();
     expect(character.getAnimations()).toHaveLength(0);
+  });
+});
+
+describe("delighted, for full marks", () => {
+  for (const animal of ["buffalo", "capybara", "baboon"] as const) {
+    it(`${animal}: grins, shows the sparkles and hops, then goes home and breathes again`, () => {
+      const { root, handle } = mounted(animal);
+      const restStyle = styled(root);
+      const restMouth = mouths(root);
+      const character = root.querySelector("[id$='-character']")!;
+      handle.delighted();
+      pump(20);
+      expect(opacityOf(root, "[data-sparkles]")).toBeGreaterThan(0);
+      expect(opacityOf(root, "[data-blush]")).toBeGreaterThan(0);
+      expect(character.getAttribute("style") ?? "", "the animal hops").toMatch(/translateY\(-/);
+      expect(character.getAnimations(), "the breath would hold the hop down").toHaveLength(0);
+      expect(mouths(root)).not.toEqual(restMouth);
+      pump(Math.ceil(DELIGHT_MS / 16) + 4);
+      expect(styled(root), "a face left holding the pose").toEqual(restStyle);
+      expect(mouths(root), "a mouth left mid-grin").toEqual(restMouth);
+      expect(character.getAnimations(), "breathing again afterwards").toHaveLength(1);
+    });
+  }
+
+  it("outlasts a plain right answer", () => {
+    const { root, handle } = mounted();
+    handle.delighted();
+    pump(Math.ceil(2000 / 16));
+    expect(opacityOf(root, "[data-sparkles]")).toBeGreaterThan(0);
+  });
+
+  it("is handed over cleanly by the next reaction, and leaves nothing when stopped", () => {
+    const { root, handle } = mounted("baboon");
+    const restStyle = styled(root);
+    handle.delighted();
+    pump(10);
+    handle.correct();
+    pump(4);
+    expect(root.querySelector("[data-sparkles]")!.hasAttribute("style"), "the sparkles outlived their reaction").toBe(false);
+    handle.delighted();
+    pump(10);
+    handle.stop();
+    pump(50);
+    expect(styled(root)).toEqual(restStyle);
+    expect(root.querySelector("[id$='-character']")!.getAnimations(), "a stopped animal stays still").toHaveLength(0);
+  });
+
+  it("plays at the speed it is given", () => {
+    const host = document.createElement("div");
+    host.innerHTML = AVATAR_MARKUP.buffalo;
+    document.body.append(host);
+    hosts.push(host);
+    const root = host.querySelector("svg")!;
+    const handle = startAvatar(root, AVATAR_RHYTHM.buffalo, { speed: 0.5 });
+    handle.delighted();
+    pump(Math.ceil((DELIGHT_MS * 1.5) / 16));
+    expect(opacityOf(root, "[data-sparkles]"), "half speed is still going at one and a half times").toBeGreaterThan(0);
+    pump(Math.ceil(DELIGHT_MS / 16) + 4);
+    expect(root.querySelector("[data-sparkles]")!.hasAttribute("style")).toBe(false);
+    handle.stop();
   });
 });

@@ -1,3 +1,4 @@
+import type { ComponentChildren } from "preact";
 import { useEffect, useRef } from "preact/hooks";
 
 /** How long the whole celebration stays up, fade in to fade out. */
@@ -15,7 +16,7 @@ const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
  *
  * With motion turned down there are no fireworks, only the words on the dimmed screen.
  */
-export function Fireworks() {
+export function Fireworks({ children }: { children?: ComponentChildren } = {}) {
   const canvas = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -30,13 +31,16 @@ export function Fireworks() {
   return (
     <div class="fireworks" data-testid="fireworks" style={{ "--fw-total": `${FIREWORKS_MS}ms`, "--fw-out": `${FADE_OUT_MS}ms` }}>
       <canvas class="fireworks__sky" ref={canvas} aria-hidden="true" />
-      <p class="fireworks__words" role="status">
-        {[..."Well Done!"].map((c, i) => (
-          <span class="fireworks__letter" style={{ "--i": i }}>
-            {c === " " ? "\u00a0" : c}
-          </span>
-        ))}
-      </p>
+      <div class="fireworks__middle">
+        {children}
+        <p class="fireworks__words" role="status">
+          {[..."Well Done!"].map((c, i) => (
+            <span class="fireworks__letter" style={{ "--i": i }}>
+              {c === " " ? "\u00a0" : c}
+            </span>
+          ))}
+        </p>
+      </div>
     </div>
   );
 }

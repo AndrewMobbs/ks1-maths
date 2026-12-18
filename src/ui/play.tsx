@@ -130,14 +130,21 @@ export function Play({
         </section>
 
         <aside class="side">
-          <Avatar
-            animal={level}
-            size={150}
-            idle
-            register={(h) => {
-              avatar.current = h;
-            }}
-          />
+          {/* At full marks the animal leaves the side for the celebration. It is taken out, not
+              hidden: the two copies share the artists' ids, and a grin is clipped by the first
+              mouth in the page with its id. The space stays, so nothing moves under the overlay. */}
+          {phase === "full-marks" ? (
+            <span class="avatar" style={{ width: "150px", height: "150px" }} />
+          ) : (
+            <Avatar
+              animal={level}
+              size={150}
+              idle
+              register={(h) => {
+                avatar.current = h;
+              }}
+            />
+          )}
           {usesPad(question) && <NumberPad disabled={locked} onKey={(k) => keys.current?.(k)} />}
           {phase === "wrong" ? (
             <button type="button" class="button button--go" data-testid="next" onClick={next}>
@@ -156,7 +163,11 @@ export function Play({
           )}
         </aside>
       </div>
-      {phase === "full-marks" && <Fireworks />}
+      {phase === "full-marks" && (
+        <Fireworks>
+          <Avatar animal={level} size={200} idle register={(h) => h.delighted()} />
+        </Fireworks>
+      )}
     </div>
   );
 }

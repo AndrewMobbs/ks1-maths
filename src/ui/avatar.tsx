@@ -25,6 +25,8 @@ export interface AvatarProps {
   /** Breathe and blink. Left off, the animal is a still picture. */
   idle?: boolean;
   register?: (handle: AvatarHandle) => void;
+  /** Reaction playback speed, for the preview page. Read once, when the animal starts. */
+  speed?: number;
 }
 
 /**
@@ -49,7 +51,7 @@ function picture(animal: AvatarAnimal): SVGSVGElement | null {
   return document.importNode(template, true) as SVGSVGElement;
 }
 
-export function Avatar({ animal, size, idle = false, register }: AvatarProps) {
+export function Avatar({ animal, size, idle = false, register, speed }: AvatarProps) {
   // The animal lives as long as the element does: one runtime per mounted picture, stopped when
   // it goes away. A ref callback rather than an effect, because a callback runs with the commit
   // that puts the card on screen, while preact defers its effect queue to the next frame. The
@@ -83,11 +85,11 @@ export function Avatar({ animal, size, idle = false, register }: AvatarProps) {
       if (!svg) return;
       host.replaceChildren(svg);
       if (!idle) return; // a splash icon is a picture, and nothing is started to stop later
-      const started = startAvatar(svg, AVATAR_RHYTHM[animal]);
+      const started = startAvatar(svg, AVATAR_RHYTHM[animal], { speed });
       running.current = started;
       handOff.current?.(started);
     },
-    [animal, idle],
+    [animal, idle, speed],
   );
 
   return (

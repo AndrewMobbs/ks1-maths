@@ -3,7 +3,7 @@
   <!-- Game integration: embed this file in a same-origin HTML object or iframe.
        After load, call element.contentWindow.avatar.correct() or .incorrect().
        Idle begins on load and continues automatically after each reaction. -->
-  <!-- Edit the data-pleased and data-disappointed targets to tune each facial expression. -->
+  <!-- Edit the data-pleased, data-disappointed and data-delighted targets to tune each facial expression. -->
   <title id="baboon-title">Baboon saying hello</title>
   <desc id="baboon-description">A silver-maned baboon with a long rosy muzzle raises one hand in greeting against a peach-coloured sky.</desc>
   <!-- Palette and circular crop. All artwork uses the same 256-unit coordinate system. -->
@@ -29,7 +29,7 @@
       <stop offset="100%" stop-color="#d87f80"/>
     </linearGradient>
     <clipPath id="baboon-grin-clip">
-      <path d="M117 182 Q137 193 157 176 Q137 193 117 182Z" data-pleased="M113 177 Q133 185 160 171 Q142 210 113 177Z"/>
+      <path d="M117 182 Q137 193 157 176 Q137 193 117 182Z" data-pleased="M113 177 Q133 185 160 171 Q142 210 113 177Z" data-delighted="M108 173 Q133 184 165 166 Q145 232 108 173Z"/>
     </clipPath>
   </defs>
   <g clip-path="url(#baboon-crop)">
@@ -47,10 +47,17 @@
       <path d="M219 197 Q228 185 235 185 M224 190 Q222 184 224 179" fill="none" stroke="#c98272" stroke-width="2.6"/>
     </g>
     <!-- The character can move as a unit. Facial parts have their own IDs for expression changes. -->
+    <!-- Delighted: sparkles that twinkle round the animal. Move or resize them freely. -->
+    <g id="baboon-sparkles" data-sparkles="" opacity="0">
+      <g transform="translate(40 52) scale(1.54)"><path d="M0 -9 Q1.6 -1.6 9 0 Q1.6 1.6 0 9 Q-1.6 1.6 -9 0 Q-1.6 -1.6 0 -9Z" fill="#ffd23f" stroke="#fff7df" stroke-width="1.6" style="transform-box:fill-box;transform-origin:center" data-sparkle=""/></g>
+      <g transform="translate(222 44) scale(1.82)"><path d="M0 -9 Q1.6 -1.6 9 0 Q1.6 1.6 0 9 Q-1.6 1.6 -9 0 Q-1.6 -1.6 0 -9Z" fill="#ffd23f" stroke="#fff7df" stroke-width="1.6" style="transform-box:fill-box;transform-origin:center" data-sparkle=""/></g>
+      <g transform="translate(232 150) scale(1.26)"><path d="M0 -9 Q1.6 -1.6 9 0 Q1.6 1.6 0 9 Q-1.6 1.6 -9 0 Q-1.6 -1.6 0 -9Z" fill="#ffd23f" stroke="#fff7df" stroke-width="1.6" style="transform-box:fill-box;transform-origin:center" data-sparkle=""/></g>
+      <g transform="translate(26 128) scale(1.12)"><path d="M0 -9 Q1.6 -1.6 9 0 Q1.6 1.6 0 9 Q-1.6 1.6 -9 0 Q-1.6 -1.6 0 -9Z" fill="#ffd23f" stroke="#fff7df" stroke-width="1.6" style="transform-box:fill-box;transform-origin:center" data-sparkle=""/></g>
+    </g>
     <g id="baboon-character">
       <g id="baboon-body">
-        <path d="M62 263 Q58 225 81 205 Q95 191 117 190 L159 190 Q184 193 198 217 Q209 231 211 263Z" fill="#a99dac" stroke="#483a4c" stroke-width="3.1"/>
-        <path d="M87 258 Q85 226 117 211 Q147 201 172 214 Q192 226 194 258Z" fill="#c4b9c3"/>
+        <path d="M62 290 L62 263 Q58 225 81 205 Q95 191 117 190 L159 190 Q184 193 198 217 Q209 231 211 263 L211 290Z" fill="#a99dac" stroke="#483a4c" stroke-width="3.1"/>
+        <path d="M87 290 L87 258 Q85 226 117 211 Q147 201 172 214 Q192 226 194 258 L194 290Z" fill="#c4b9c3"/>
         <path d="M167 235 Q174 237 177 243 M163 242 L170 248" fill="none" stroke="#a99daa" stroke-width="2.4"/>
       </g>
       <g id="baboon-head" style="transform-origin:132px 208px" data-head="">
@@ -72,7 +79,10 @@
         <path d="M79 127 Q68 116 75 101 Q83 84 103 84 Q118 82 132 93 Q147 80 164 85 Q186 90 187 110 Q190 125 177 137 L170 161 Q158 182 134 191 Q108 186 90 162Z" fill="url(#baboon-face)" stroke="#483a4c" stroke-width="2.8"/>
         <path d="M77 119 Q78 105 93 103 Q109 99 120 113 Q126 123 118 134 Q103 149 88 137 Q80 132 77 119Z" fill="#f3c8ad"/>
         <path d="M146 112 Q157 99 172 102 Q187 106 184 121 Q181 137 165 137 Q151 138 144 127Z" fill="#f3c8ad"/>
-        <path d="M85 101 Q94 92 103 96 M153 94 Q163 88 173 95" fill="none" stroke="#835f62" stroke-width="3.3" data-disappointed="M85 105 Q94 97 106 92 M151 91 Q162 94 173 100" data-pleased="M84 97 Q94 87 105 92 M151 90 Q164 83 175 92"/>
+        <path d="M85 101 Q94 92 103 96 M153 94 Q163 88 173 95" fill="none" stroke="#835f62" stroke-width="3.3" data-disappointed="M85 105 Q94 97 106 92 M151 91 Q162 94 173 100" data-pleased="M84 97 Q94 87 105 92 M151 90 Q164 83 175 92" data-delighted="M82 93 Q94 81 106 87 M150 86 Q164 77 177 88"/>
+        <g id="baboon-delighted-eyes" data-delighted-eyes="" opacity="0">
+          <path d="M94 119 Q101 107 108 118 M154 117 Q161 105 168 116" fill="none" stroke="#443138" stroke-width="3.8"/>
+        </g>
         <g id="baboon-eye-left" style="transform-box:fill-box;transform-origin:center" data-eye="">
           <ellipse cx="101" cy="117" rx="6.4" ry="8.6" fill="#392d36"/>
           <ellipse cx="99.4" cy="113.732" rx="2.048" ry="2.048" fill="#fff7df"/>
@@ -102,14 +112,14 @@
               <rect x="100" y="166" width="70" height="46" fill="#68404a"/>
               <path d="M121 199 Q131 180 148 188 L151 204 H119Z" fill="#ec978b"/>
             </g>
-            <path d="M117 182 Q137 193 157 176" fill="none" stroke="#483a4c" stroke-width="3.1" data-disappointed="M119 186 Q135 176 154 184" data-pleased="M113 177 Q133 185 160 171"/>
+            <path d="M117 182 Q137 193 157 176" fill="none" stroke="#483a4c" stroke-width="3.1" data-disappointed="M119 186 Q135 176 154 184" data-pleased="M113 177 Q133 185 160 171" data-delighted="M108 173 Q133 184 165 166"/>
           </g>
         </g>
         <path d="M60 146 Q61 157 69 163 M68 146 Q70 154 76 158 M190 147 Q187 158 180 163" fill="none" stroke="#a698a7" stroke-width="2.5"/>
       </g>
       <!-- Turn the waving hand around the wrist. Eye groups can squash independently for blinks. -->
       <g id="baboon-waving-hand" style="transform-origin:56px 226px" data-hand="">
-        <path d="M51 256 Q35 242 35 225 L35 212 Q39 204 52 203 Q66 205 71 214 L79 245Z" fill="#aa9cac" stroke="#483a4c" stroke-width="3.1"/>
+        <path d="M51 290 L51 256 Q35 242 35 225 L35 212 Q39 204 52 203 Q66 205 71 214 L79 245 L86 290Z" fill="#aa9cac" stroke="#483a4c" stroke-width="3.1"/>
         <path d="M42 218 Q33 215 30 207 L24 194 Q22 188 26 186 Q30 184 33 190 L38 198 L32 178 Q31 173 35 172 Q39 171 41 177 L46 192 L44 173 Q44 168 48 168 Q53 168 54 175 L57 192 L58 180 Q59 174 63 175 Q67 176 66 182 L65 197 Q71 188 76 192 Q79 195 75 201 L68 214 Q63 223 53 224Z" fill="#e6aa9b" stroke="#483a4c" stroke-width="2.8"/>
         <path d="M48 203 Q55 197 62 201 Q55 204 56 211" fill="none" stroke="#b87676" stroke-width="2.3"/>
         <path d="M38 225 Q44 230 50 229" fill="none" stroke="#d8ced0" stroke-width="2.4"/>

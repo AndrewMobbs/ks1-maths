@@ -3,9 +3,14 @@ import { resolve } from "node:path";
 import { build as esbuild, type PluginBuild } from "esbuild";
 import { stripScript, vetted } from "./src/ui/svg-source.ts";
 
-const ENTRY = "src/ui/app.tsx";
-const CSS_ENTRY = "src/ui/styles/app.css";
-const OUTPUT = "dist/index.html";
+/**
+ * The game, and beside it a page for previewing the animals' reactions while they are tuned.
+ * Only `index.html` is the game: the container ships that file alone.
+ */
+const PAGES = [
+  { entry: "src/ui/app.tsx", css: "src/ui/styles/app.css", output: "dist/index.html", title: "Maths practice" },
+  { entry: "src/ui/preview/avatars.tsx", css: "src/ui/styles/preview.css", output: "dist/avatars.html", title: "Animal reactions preview" },
+];
 
 /**
  * Teach esbuild the `?raw` suffix vitest already understands, so the avatars' SVG text rides
@@ -25,9 +30,14 @@ export const rawSvg = {
 };
 
 async function build(): Promise<void> {
+  await mkdir(resolve("dist"), { recursive: true });
+  for (const page of PAGES) await buildPage(page);
+}
+
+async function buildPage({ entry, css: cssEntry, output, title }: (typeof PAGES)[number]): Promise<void> {
   const [js, css] = await Promise.all([
     esbuild({
-      entryPoints: [ENTRY],
+      entryPoints: [entry],
       bundle: true,
       format: "iife",
       platform: "browser",
@@ -38,22 +48,21 @@ async function build(): Promise<void> {
       plugins: [rawSvg],
       write: false,
     }),
-    esbuild({ entryPoints: [CSS_ENTRY], bundle: true, minify: true, write: false }),
+    esbuild({ entryPoints: [cssEntry], bundle: true, minify: true, write: false }),
   ]);
-  const html = renderHtml(css.outputFiles[0]!.text, js.outputFiles[0]!.text);
-  await mkdir(resolve("dist"), { recursive: true });
-  await writeFile(resolve(OUTPUT), html, "utf8");
-  console.log(`${OUTPUT}: ${(Buffer.byteLength(html) / 1024).toFixed(1)} KB`);
+  const html = renderHtml(css.outputFiles[0]!.text, js.outputFiles[0]!.text, title);
+  await writeFile(resolve(output), html, "utf8");
+  console.log(`${output}: ${(Buffer.byteLength(html) / 1024).toFixed(1)} KB`);
 }
 
 /** One file, no external requests: it works over file:// and offline on a tablet. */
-export function renderHtml(css: string, js: string): string {
+export function renderHtml(css: string, js: string, title = "Maths practice"): string {
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Maths practice</title>
+<title>${title}</title>
 <style>${escapeCloser(css, "style")}</style>
 </head>
 <body>

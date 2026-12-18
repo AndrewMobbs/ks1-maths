@@ -24,6 +24,8 @@ const CORE_HOOKS = [
   "data-muzzle",
   "data-pleased",
   "data-disappointed",
+  "data-delighted",
+  "data-sparkles",
   "data-blush",
   "data-feedback-avatar",
 ];

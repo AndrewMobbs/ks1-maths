@@ -1,0 +1,17 @@
+@import "./app.css";
+
+/* The reactions preview page (dist/avatars.html). Not part of the game. */
+.preview { min-height: 100vh; min-height: 100dvh; padding: 16px 28px; display: flex; flex-direction: column; gap: 14px; transition: background 300ms; }
+.preview--night { background: rgb(26, 28, 58); color: #f4f1ff; }
+.preview--night .preview__note { color: #c9c4e8; }
+.preview__title { margin: 0; font-size: 32px; font-weight: 800; }
+.preview__note { margin: 0; font-size: 16px; color: var(--soft); }
+.preview__controls { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+.preview__group { display: inline-flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 700; }
+.preview__group input { width: 24px; height: 24px; }
+.preview__on { border-color: var(--ink); background: var(--ink); color: #fff; }
+.preview__animals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.preview__animal { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.preview__name { margin: 0; font-size: 24px; font-weight: 800; }
+.preview__buttons { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 260px; }
+.preview__react { min-height: 52px; font-size: 20px; padding: 6px 12px; }

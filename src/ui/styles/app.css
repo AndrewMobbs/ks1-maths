@@ -296,6 +296,7 @@ button:disabled { cursor: default; }
   animation: fw-in 300ms ease-out, fw-out var(--fw-out) ease-in calc(var(--fw-total) - var(--fw-out)) forwards;
 }
 .fireworks__sky { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fireworks__middle { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .fireworks__words {
   position: relative; margin: 0;
   font-family: "Comic Neue", "Comic Sans MS", "Chalkboard SE", "Segoe UI", system-ui, sans-serif;

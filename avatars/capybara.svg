@@ -3,7 +3,7 @@
   <!-- Game integration: embed this file in a same-origin HTML object or iframe.
        After load, call element.contentWindow.avatar.correct() or .incorrect().
        Idle begins on load and continues automatically after each reaction. -->
-  <!-- Edit the data-pleased and data-disappointed targets to tune each facial expression. -->
+  <!-- Edit the data-pleased, data-disappointed and data-delighted targets to tune each facial expression. -->
   <title id="capybara-title">Capybara at the pond</title>
   <desc id="capybara-description">A golden capybara soaks in a green pond, balancing a little orange with a leaf on its head.</desc>
   <!-- Palette and circular crop. All artwork uses the same 256-unit coordinate system. -->
@@ -28,6 +28,9 @@
       <stop offset="0%" stop-color="#ffbc4f"/>
       <stop offset="100%" stop-color="#f38641"/>
     </linearGradient>
+    <clipPath id="capybara-grin-clip">
+      <path d="M166 170 Q169 178 183 178 Q195 179 205 171 Q186 179 166 170Z" data-delighted="M160 163 Q165 184 184 183 Q201 183 208 166 Q190 230 160 163Z"/>
+    </clipPath>
   </defs>
   <g clip-path="url(#capybara-crop)">
     <g id="capybara-background">
@@ -48,6 +51,13 @@
       </g>
     </g>
     <!-- The character can move as a unit. Facial parts have their own IDs for expression changes. -->
+    <!-- Delighted: sparkles that twinkle round the animal. Move or resize them freely. -->
+    <g id="capybara-sparkles" data-sparkles="" opacity="0">
+      <g transform="translate(62 40) scale(1.54)"><path d="M0 -9 Q1.6 -1.6 9 0 Q1.6 1.6 0 9 Q-1.6 1.6 -9 0 Q-1.6 -1.6 0 -9Z" fill="#ffd23f" stroke="#fff7df" stroke-width="1.6" style="transform-box:fill-box;transform-origin:center" data-sparkle=""/></g>
+      <g transform="translate(196 40) scale(1.82)"><path d="M0 -9 Q1.6 -1.6 9 0 Q1.6 1.6 0 9 Q-1.6 1.6 -9 0 Q-1.6 -1.6 0 -9Z" fill="#ffd23f" stroke="#fff7df" stroke-width="1.6" style="transform-box:fill-box;transform-origin:center" data-sparkle=""/></g>
+      <g transform="translate(238 104) scale(1.26)"><path d="M0 -9 Q1.6 -1.6 9 0 Q1.6 1.6 0 9 Q-1.6 1.6 -9 0 Q-1.6 -1.6 0 -9Z" fill="#ffd23f" stroke="#fff7df" stroke-width="1.6" style="transform-box:fill-box;transform-origin:center" data-sparkle=""/></g>
+      <g transform="translate(26 118) scale(1.12)"><path d="M0 -9 Q1.6 -1.6 9 0 Q1.6 1.6 0 9 Q-1.6 1.6 -9 0 Q-1.6 -1.6 0 -9Z" fill="#ffd23f" stroke="#fff7df" stroke-width="1.6" style="transform-box:fill-box;transform-origin:center" data-sparkle=""/></g>
+    </g>
     <g id="capybara-character">
       <g id="capybara-body">
         <path d="M34 231 Q25 207 38 183 Q50 160 77 151 Q104 141 126 153 Q153 169 157 203 L168 229 Q108 249 34 231Z" fill="url(#capybara-coat)" stroke="#503b38" stroke-width="3.3"/>
@@ -61,14 +71,14 @@
         </g>
         <path d="M66 190 Q55 175 59 154 Q62 126 77 102 Q89 80 112 75 Q143 63 165 78 Q182 87 192 109 Q198 121 209 132 Q226 146 228 162 Q232 184 215 196 Q203 206 179 208 Q164 222 139 224 Q118 225 97 217 Q76 211 66 190Z" fill="url(#capybara-coat)" stroke="#503b38" stroke-width="3.3"/>
         <path d="M67 176 Q74 196 95 203 Q109 208 124 202 Q140 197 149 185 Q164 196 191 195 Q206 193 220 183 Q211 200 178 205 Q162 221 139 221 Q115 223 94 212 Q74 202 67 190Z" fill="#b77c50"/>
-        <g id="capybara-ear-near" style="transform-origin:84px 102px">
+        <g id="capybara-ear-near" style="transform-origin:84px 102px" data-ear="">
           <path d="M81 111 Q71 111 65 99 Q59 88 63 77 Q67 65 78 68 Q92 72 93 88 Q94 98 87 106" fill="url(#capybara-coat)" stroke="#503b38" stroke-width="3.1"/>
           <path d="M79 100 Q70 97 69 85 Q69 77 75 77 Q86 78 86 89 Q86 96 79 100Z" fill="#a66b55"/>
           <path d="M72 88 Q71 83 75 81 Q81 80 83 87 Q77 84 75 91Z" fill="#d79174"/>
           <path d="M68 77 Q70 72 75 72" fill="none" stroke="#f5c887" stroke-width="2.4"/>
         </g>
         <path d="M92 104 Q97 93 103 91 M99 104 L105 98" fill="none" stroke="#f1bc79" stroke-width="2.6"/>
-        <path d="M124 106 Q134 100 143 104" fill="none" stroke="#a7704e" stroke-width="3.2" data-disappointed="M124 111 Q132 106 144 100" data-pleased="M123 104 Q133 96 144 101"/>
+        <path d="M124 106 Q134 100 143 104" fill="none" stroke="#a7704e" stroke-width="3.2" data-disappointed="M124 111 Q132 106 144 100" data-pleased="M123 104 Q133 96 144 101" data-delighted="M121 100 Q133 89 146 97"/>
         <g id="capybara-smiling-eyes" data-happy-eyes="" opacity="0">
           <path d="M129 123 Q136 111 146 121" fill="none" stroke="#443138" stroke-width="3.8"/>
         </g>
@@ -89,7 +99,11 @@
             <path d="M196 139 Q200 137 203 139" fill="none" stroke="#ba9271" stroke-width="2"/>
           </g>
           <g id="capybara-mouth">
-            <path d="M166 170 Q169 178 183 178 Q195 179 205 171 Q216 175 225 167" fill="none" stroke="#503b38" stroke-width="2.9" data-disappointed="M168 181 Q173 172 184 173 Q196 173 205 173 Q216 175 225 167" data-pleased="M162 165 Q167 182 183 180 Q198 179 205 168 Q215 173 225 165"/>
+            <g id="capybara-open-smile" clip-path="url(#capybara-grin-clip)">
+              <rect x="150" y="160" width="65" height="45" fill="#68404a"/>
+              <path d="M170 193 Q181 181 197 188 L199 200 H168Z" fill="#ec978b"/>
+            </g>
+            <path d="M166 170 Q169 178 183 178 Q195 179 205 171 Q216 175 225 167" fill="none" stroke="#503b38" stroke-width="2.9" data-disappointed="M168 181 Q173 172 184 173 Q196 173 205 173 Q216 175 225 167" data-pleased="M162 165 Q167 182 183 180 Q198 179 205 168 Q215 173 225 165" data-delighted="M160 163 Q165 184 184 183 Q201 183 208 166 Q216 171 225 163"/>
           </g>
           <path d="M174 158 l-7 -3 M174 163 l-9 0 M182 155 l-3 -3" fill="none" stroke="#ba845c" stroke-width="2"/>
         </g>

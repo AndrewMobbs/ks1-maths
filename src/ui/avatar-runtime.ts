@@ -25,8 +25,17 @@ import type { Rhythm } from "./avatar-art.ts";
 export interface AvatarHandle {
   correct(): void;
   incorrect(): void;
+  /** Full marks: a bigger, longer joy than `correct()`, sized to sit beside the fireworks. */
+  delighted(): void;
   stop(): void;
 }
+
+export interface AvatarOptions {
+  /** Plays the reactions slower or faster: ½ is half speed. For the preview page; the game leaves it at 1. */
+  speed?: number;
+}
+
+type Reaction = "correct" | "incorrect" | "delighted";
 
 /** The artists' numbers for the resting animal: one breath, and the occasional blink. */
 const BREATH_ORIGIN = "128px 235px";
@@ -44,6 +53,24 @@ const FIRST_BLINK_JITTER_MS = 650;
 const BLINK_GAP_MS = 3400;
 const BLINK_GAP_JITTER_MS = 3300;
 const NARROW_TO = ".09";
+
+/**
+ * Delighted, end to end. It is ours, not the artists' — they drew pleased and disappointed —
+ * and it is the one to tune: three hops with a squash on each landing, then the head rocking
+ * from side to side, all under the sparkles, and home before the fireworks finish (4200ms).
+ */
+export const DELIGHT_MS = 3600;
+const DELIGHT_RAMP_IN_MS = 200;
+const DELIGHT_HOLD_UNTIL_MS = 3150;
+const DELIGHT_RAMP_OUT_MS = 450;
+const HOPS = 3;
+const HOP_MS = 500;
+const HOPS_FROM_MS = 80;
+/** How high a hop goes, in viewBox units: the bodies are drawn on below the crop to cover it. */
+const HOP_HEIGHT = 10;
+const ROCK_MS = 520;
+const SPARKLE_MS = 760;
+const SPARKLE_STAGGER_MS = 190;
 
 const NUMBERS = /-?(?:\d*\.\d+|\d+)/g;
 
@@ -96,7 +123,8 @@ function morph(path: SVGPathElement, targetAttribute: string): { draw: (amount: 
 }
 
 /** Start one animal resting: breathing, and blinking now and then. */
-export function startAvatar(root: SVGSVGElement, rhythm: Rhythm): AvatarHandle {
+export function startAvatar(root: SVGSVGElement, rhythm: Rhythm, options: AvatarOptions = {}): AvatarHandle {
+  const speed = options.speed && options.speed > 0 ? options.speed : 1;
   const character = root.querySelector<SVGGraphicsElement>("[id$='-character']");
   const eyes = [...root.querySelectorAll<SVGGraphicsElement>("[data-eye]")];
   const motion = window.matchMedia(REDUCED_MOTION);
@@ -156,10 +184,12 @@ export function startAvatar(root: SVGSVGElement, rhythm: Rhythm): AvatarHandle {
     timer = setTimeout(blink, rhythm.firstBlink + Math.random() * FIRST_BLINK_JITTER_MS);
   }
 
-  function react(correct: boolean): void {
+  function react(kind: Reaction): void {
     if (stopped) return;
     // A new answer supersedes the previous one on this animal only.
     endReaction?.();
+    const correct = kind !== "incorrect";
+    const delight = kind === "delighted";
 
     const head = root.querySelector<SVGGraphicsElement>("[data-head]");
     const muzzle = root.querySelector<SVGGraphicsElement>("[data-muzzle]");
@@ -168,13 +198,22 @@ export function startAvatar(root: SVGSVGElement, rhythm: Rhythm): AvatarHandle {
     const hand = root.querySelector<SVGGraphicsElement>("[data-hand]");
     const happyEyes = root.querySelector<SVGGraphicsElement>("[data-happy-eyes]");
     const cheeks = root.querySelector<SVGGraphicsElement>("[data-blush]");
+    // Delighted reaches for a few more: the whole animal hops, so it needs the character; the
+    // sparkles; an ear that flaps; and crescent eyes for an animal not drawn with happy ones.
+    const body = delight ? character : null;
+    const sparkleLayer = delight ? root.querySelector<SVGGraphicsElement>("[data-sparkles]") : null;
+    const sparkles = delight ? [...root.querySelectorAll<SVGGraphicsElement>("[data-sparkle]")] : [];
+    const ears = delight ? [...root.querySelectorAll<SVGGraphicsElement>("[data-ear]")] : [];
+    const joyEyes = delight ? (root.querySelector<SVGGraphicsElement>("[data-delighted-eyes]") ?? happyEyes) : happyEyes;
     // Not every animal is drawn with every part: the buffalo has no hand, the baboon no fruit
     // and no crescent eyes. The reaction moves what the drawing has.
-    const parts = [head, muzzle, ...eyes, brows, fruit, hand, happyEyes, cheeks].filter(
+    const parts = [head, muzzle, ...eyes, brows, fruit, hand, joyEyes, cheeks, body, sparkleLayer, ...sparkles, ...ears].filter(
       (part): part is SVGGraphicsElement => part !== null,
     );
     const originals = parts.map((part) => part.getAttribute("style"));
-    const target = correct ? "data-pleased" : "data-disappointed";
+    const target = delight ? "data-delighted" : correct ? "data-pleased" : "data-disappointed";
+    // The breath is a running animation on the character; it would hold the hop down.
+    if (body) clearIdle();
     const mouths = [...root.querySelectorAll<SVGPathElement>(`[${target}]`)].map((path) => morph(path, target));
 
     let frame = 0;
@@ -194,6 +233,7 @@ export function startAvatar(root: SVGSVGElement, rhythm: Rhythm): AvatarHandle {
         else part.setAttribute("style", original);
       });
       endReaction = null;
+      if (body) refreshIdle();
     }
 
     function pleased(amount: number, lift: number, wave: number): void {
@@ -214,6 +254,56 @@ export function startAvatar(root: SVGSVGElement, rhythm: Rhythm): AvatarHandle {
       if (fruit) fruit.style.transform = `rotate(${2.8 * lift}deg)`;
     }
 
+    /**
+     * `elapsed` drives the motion; `amount` is the face, ramped in and out. With motion turned
+     * down, `moving` is false and the face is held with the animal still.
+     */
+    function delighted(amount: number, elapsed: number, moving: boolean): void {
+      for (const mouth of mouths) mouth.draw(amount);
+      if (cheeks) cheeks.style.opacity = String(0.9 * amount);
+      for (const eye of eyes) {
+        if (joyEyes) {
+          eye.style.opacity = String(1 - amount);
+          eye.style.transform = `scaleY(${1 - 0.85 * amount})`;
+        } else {
+          eye.style.transform = `scale(${1 + 0.12 * amount})`;
+        }
+      }
+      if (joyEyes) joyEyes.style.opacity = String(amount);
+
+      // Three hops: up on a stretch, down on a squash. Then the head rocks.
+      const hopping = elapsed - HOPS_FROM_MS;
+      const inHops = moving && hopping >= 0 && hopping < HOPS * HOP_MS;
+      const h = inHops ? (hopping % HOP_MS) / HOP_MS : 0;
+      const air = inHops ? Math.sin(Math.PI * h) : 0;
+      const land = inHops ? (1 - air) ** 4 : 0;
+      const rocking = moving ? clamp((elapsed - HOPS_FROM_MS - HOPS * HOP_MS) / 200) * amount : 0;
+      const rock = Math.sin(((elapsed - HOPS_FROM_MS - HOPS * HOP_MS) / ROCK_MS) * Math.PI * 2) * rocking;
+      if (body) {
+        const sy = 1 + 0.045 * air - 0.07 * land;
+        const sx = 1 - 0.03 * air + 0.06 * land;
+        body.style.transformOrigin = BREATH_ORIGIN;
+        body.style.transform = `translateY(${-HOP_HEIGHT * air * amount}px) scale(${sx}, ${sy})`;
+      }
+      if (head) head.style.transform = `translateY(${-3 * air - 2 * amount}px) rotate(${-3 * air + 6 * rock}deg)`;
+      const t = moving ? elapsed / 1000 : 0;
+      if (hand) hand.style.transform = `rotate(${(moving ? -18 * Math.sin(t * Math.PI * 2 * 3.2) : -10) * amount}deg)`;
+      if (fruit) fruit.style.transform = `rotate(${(7 * Math.sin(t * Math.PI * 2 * 1.9) * (air + rocking)) * amount}deg)`;
+      for (const ear of ears) ear.style.transform = `rotate(${-14 * Math.sin(t * Math.PI * 2 * 2.6) * amount}deg)`;
+
+      if (sparkleLayer) sparkleLayer.style.opacity = String(amount);
+      sparkles.forEach((sparkle, i) => {
+        if (!moving) {
+          sparkle.style.transform = "scale(1)";
+          return;
+        }
+        const local = (elapsed - i * SPARKLE_STAGGER_MS) / SPARKLE_MS;
+        const pulse = local < 0 ? 0 : Math.abs(Math.sin(Math.PI * local));
+        sparkle.style.opacity = String(pulse);
+        sparkle.style.transform = `rotate(${local * 50}deg) scale(${0.3 + 0.85 * pulse})`;
+      });
+    }
+
     function disappointed(amount: number, turn: number): void {
       for (const mouth of mouths) mouth.draw(amount);
       if (brows) brows.style.opacity = String(amount);
@@ -232,9 +322,10 @@ export function startAvatar(root: SVGSVGElement, rhythm: Rhythm): AvatarHandle {
     // frozen part-way through it.
     function stillCue(): void {
       cancelAnimationFrame(frame);
-      if (correct) pleased(1, 0, 0);
+      if (delight) delighted(1, 0, false);
+      else if (correct) pleased(1, 0, 0);
       else disappointed(1, 0);
-      hold = setTimeout(reset, STILL_POSE_MS);
+      hold = setTimeout(reset, (delight ? DELIGHT_MS : STILL_POSE_MS) / speed);
     }
     function onPreferenceChange(): void {
       if (motion.matches) stillCue();
@@ -242,9 +333,15 @@ export function startAvatar(root: SVGSVGElement, rhythm: Rhythm): AvatarHandle {
 
     const start = performance.now();
     function tick(now: number): void {
-      const elapsed = now - start;
-      if (elapsed >= REACTION_MS || stopped) {
+      const elapsed = (now - start) * speed;
+      if (elapsed >= (delight ? DELIGHT_MS : REACTION_MS) || stopped) {
         reset();
+        return;
+      }
+      if (delight) {
+        const joy = ease(elapsed / DELIGHT_RAMP_IN_MS) * (1 - ease((elapsed - DELIGHT_HOLD_UNTIL_MS) / DELIGHT_RAMP_OUT_MS));
+        delighted(joy, elapsed, true);
+        frame = requestAnimationFrame(tick);
         return;
       }
       const amount = ease(elapsed / RAMP_IN_MS) * (1 - ease((elapsed - HOLD_UNTIL_MS) / RAMP_OUT_MS));
@@ -272,10 +369,13 @@ export function startAvatar(root: SVGSVGElement, rhythm: Rhythm): AvatarHandle {
 
   return {
     correct(): void {
-      react(true);
+      react("correct");
     },
     incorrect(): void {
-      react(false);
+      react("incorrect");
+    },
+    delighted(): void {
+      react("delighted");
     },
     stop(): void {
       if (stopped) return;

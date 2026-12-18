@@ -143,7 +143,16 @@ describe("a round of sums", () => {
         });
       }
     });
-    expect($(container, '[data-testid="fireworks"]').textContent).toBe("Well\u00a0Done!");
+    expect($(container, '[data-testid="fireworks"] .fireworks__words').textContent).toBe("Well\u00a0Done!");
+    // The animal, delighted, beside the words — and only there: the one beside the question
+    // has gone, so no id is in the page twice and the grin is clipped by its own mouth.
+    const party = $(container, '[data-testid="fireworks"] [data-testid="avatar"]');
+    expect(party.dataset.animal).toBe("buffalo");
+    expect(container.querySelectorAll('[data-testid="avatar"]')).toHaveLength(1);
+    const ids = [...container.querySelectorAll("[id]")].map((el) => el.id);
+    expect(new Set(ids).size, "every id in the page is its own").toBe(ids.length);
+    const clip = party.querySelector("[clip-path*='grin-clip']")!.getAttribute("clip-path")!;
+    expect(party.querySelector(`[id="${/url\(#(.+)\)/.exec(clip)![1]}"]`), "the grin is clipped by its own mouth").not.toBeNull();
     act(() => {
       vi.advanceTimersByTime(BEAT_RIGHT_MS);
     });

@@ -3,7 +3,7 @@
   <!-- Game integration: embed this file in a same-origin HTML object or iframe.
        After load, call element.contentWindow.avatar.correct() or .incorrect().
        Idle begins on load and continues automatically after each reaction. -->
-  <!-- Edit the data-pleased and data-disappointed targets to tune each facial expression. -->
+  <!-- Edit the data-pleased, data-disappointed and data-delighted targets to tune each facial expression. -->
   <title id="buffalo-title">Buffalo in the meadow</title>
   <desc id="buffalo-description">A smiling shaggy buffalo with ivory horns and a green neckerchief in a sunny meadow.</desc>
   <!-- Palette and circular crop. All artwork uses the same 256-unit coordinate system. -->
@@ -29,7 +29,7 @@
       <stop offset="100%" stop-color="#dfa080"/>
     </linearGradient>
     <clipPath id="buffalo-grin-clip">
-      <path d="M112 187 Q126 199 144 184 Q126 199 112 187Z" data-pleased="M108 181 Q127 190 148 177 Q129 214 108 181Z"/>
+      <path d="M112 187 Q126 199 144 184 Q126 199 112 187Z" data-pleased="M108 181 Q127 190 148 177 Q129 214 108 181Z" data-delighted="M103 177 Q127 189 153 172 Q131 236 103 177Z"/>
     </clipPath>
   </defs>
   <g clip-path="url(#buffalo-crop)">
@@ -47,10 +47,17 @@
       </g>
     </g>
     <!-- The character can move as a unit. Facial parts have their own IDs for expression changes. -->
+    <!-- Delighted: sparkles that twinkle round the animal. Move or resize them freely. -->
+    <g id="buffalo-sparkles" data-sparkles="" opacity="0">
+      <g transform="translate(38 82) scale(1.54)"><path d="M0 -9 Q1.6 -1.6 9 0 Q1.6 1.6 0 9 Q-1.6 1.6 -9 0 Q-1.6 -1.6 0 -9Z" fill="#ffd23f" stroke="#fff7df" stroke-width="1.6" style="transform-box:fill-box;transform-origin:center" data-sparkle=""/></g>
+      <g transform="translate(218 62) scale(1.82)"><path d="M0 -9 Q1.6 -1.6 9 0 Q1.6 1.6 0 9 Q-1.6 1.6 -9 0 Q-1.6 -1.6 0 -9Z" fill="#ffd23f" stroke="#fff7df" stroke-width="1.6" style="transform-box:fill-box;transform-origin:center" data-sparkle=""/></g>
+      <g transform="translate(226 150) scale(1.26)"><path d="M0 -9 Q1.6 -1.6 9 0 Q1.6 1.6 0 9 Q-1.6 1.6 -9 0 Q-1.6 -1.6 0 -9Z" fill="#ffd23f" stroke="#fff7df" stroke-width="1.6" style="transform-box:fill-box;transform-origin:center" data-sparkle=""/></g>
+      <g transform="translate(30 168) scale(1.12)"><path d="M0 -9 Q1.6 -1.6 9 0 Q1.6 1.6 0 9 Q-1.6 1.6 -9 0 Q-1.6 -1.6 0 -9Z" fill="#ffd23f" stroke="#fff7df" stroke-width="1.6" style="transform-box:fill-box;transform-origin:center" data-sparkle=""/></g>
+    </g>
     <g id="buffalo-character">
       <g id="buffalo-body">
-        <path d="M52 263 Q51 226 76 211 Q91 199 107 200 L149 196 Q180 198 199 219 Q211 232 212 263Z" fill="url(#buffalo-coat)" stroke="#50333a" stroke-width="3.2"/>
-        <path d="M147 205 Q184 211 191 263 H115Z" fill="#ad6447"/>
+        <path d="M52 290 L52 263 Q51 226 76 211 Q91 199 107 200 L149 196 Q180 198 199 219 Q211 232 212 263 L212 290Z" fill="url(#buffalo-coat)" stroke="#50333a" stroke-width="3.2"/>
+        <path d="M147 205 Q184 211 191 263 L191 290 H115Z" fill="#ad6447"/>
         <path d="M71 244 Q75 235 83 229 M77 245 L83 238" fill="none" stroke="#e8ac75" stroke-width="2.4"/>
       </g>
       <g id="buffalo-neckerchief">
@@ -123,7 +130,7 @@
               <rect x="100" y="166" width="70" height="46" fill="#68404a"/>
               <path d="M117 199 Q125 182 140 191 L143 204 H115Z" fill="#ec978b"/>
             </g>
-            <path d="M112 187 Q126 199 144 184" fill="none" stroke="#50333a" stroke-width="3.4" data-disappointed="M114 192 Q126 182 142 190" data-pleased="M108 181 Q127 190 148 177"/>
+            <path d="M112 187 Q126 199 144 184" fill="none" stroke="#50333a" stroke-width="3.4" data-disappointed="M114 192 Q126 182 142 190" data-pleased="M108 181 Q127 190 148 177" data-delighted="M103 177 Q127 189 153 172"/>
           </g>
           <ellipse cx="98" cy="179" rx="1.5" ry="1.5" fill="#b67c68"/>
           <ellipse cx="102" cy="183" rx="1.2" ry="1.2" fill="#b67c68"/>
