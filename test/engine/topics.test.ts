@@ -92,6 +92,14 @@ describe("question rules", () => {
     }
   });
 
+  it.each(LEVELS)("odd and even: a %s round asks for both odd and even numbers", (level) => {
+    for (let seed = 1; seed <= 20; seed += 1) {
+      const round = buildRound({ kind: "topic", topic: "odd-even" }, level, rngFromSeed(seed));
+      const asked = new Set(round.map((q) => /each (odd|even) number/.exec(q.prompt)?.[1]));
+      expect(asked, `seed ${seed}`).toEqual(new Set(["odd", "even"]));
+    }
+  });
+
   it("sequences: at least one blank, and the first two numbers are shown", () => {
     for (const q of all("sequences")) {
       if (q.kind !== "boxes") throw new Error("kind");

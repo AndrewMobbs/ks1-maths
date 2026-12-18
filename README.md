@@ -51,7 +51,7 @@ miss. Best scores are remembered per animal and mode (localStorage `ks1-maths.pr
 | Word problems | short stories with one sum in them | number pad |
 | Times tables | 2, 5 and 10 × and ÷, arrays, double and half (Baboon: some 3s, missing numbers) | number pad |
 | Numbers in words | seven hundred and six | number pad |
-| Odd and even | circle the even numbers | tap to circle |
+| Odd and even | circle the even numbers, or the odd ones | tap to circle |
 | Number bonds | which two make 1000? | circle two |
 | Fractions | shade ½ ¼ ⅓ ¾ ⅔ of a shape, name the shaded fraction, ¼ of 12, 2/4 = ½ | tap parts to shade; tap a fraction; number pad |
 | Money | pay 26p exactly with three coins | tap coins into the purse |

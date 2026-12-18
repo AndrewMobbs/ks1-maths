@@ -116,7 +116,7 @@ export interface OrderQuestion extends Base {
   items: number[];
 }
 
-/** Tap to circle: every even number, or the two that make 1000. */
+/** Tap to circle: every even (or odd) number, or the two that make 1000. */
 export interface SelectQuestion extends Base {
   kind: "select";
   items: number[];

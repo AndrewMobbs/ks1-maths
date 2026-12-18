@@ -107,10 +107,10 @@ export function numberWords(level: Level, rng: Rng, deal: Deal = randomDeal(rng)
   };
 }
 
-/** Odd and even: "Draw a circle around each even number." */
+/** Odd and even: "Circle each even number", or each odd one — at every level. */
 export function oddEven(level: Level, rng: Rng, deal: Deal = randomDeal(rng)): SelectQuestion {
   const max = { buffalo: 20, capybara: 50, baboon: 100 }[level];
-  const want = level === "buffalo" ? "even" : deal("want", ["even", "even", "even", "odd", "odd"] as const);
+  const want = deal("want", ["even", "even", "even", "odd", "odd"] as const);
   const items = until(
     rng,
     (r) => distinct(r, 6, (q) => int(q, 1, max)),
